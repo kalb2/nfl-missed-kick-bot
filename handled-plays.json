@@ -2182,6 +2182,28 @@
         "matchup": "BAL @ HOU",
         "playText": "K.Fairbairn 43 yard field goal is No Good, Wide Left, Center-A.Brinkman, Holder-K.Kroeger."
       }
+    },
+    "401873089:4018730892431": {
+      "playId": "4018730892431",
+      "eventId": "401873089",
+      "status": "posting",
+      "at": "2026-11-29T19:49:50.237Z",
+      "snapshot": {
+        "playId": "4018730892431",
+        "eventId": "401873089",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Jason Sanders",
+        "teamAbbr": "NYJ",
+        "quarter": "Q2",
+        "clock": "0:02",
+        "awayAbbr": "NYJ",
+        "homeAbbr": "MIA",
+        "awayScore": 17,
+        "homeScore": 3,
+        "matchup": "NYJ @ MIA",
+        "playText": "J.Sanders 62 yard field goal is No Good, Wide Right, Center-T.Hennessy, Holder-A.McNamara."
+      }
     }
   },
   "pending": {},
@@ -2200,5 +2222,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-11-29T19:37:54.557Z"
+  "updatedAt": "2026-11-29T19:49:50.238Z"
 }
