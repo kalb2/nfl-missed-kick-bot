@@ -2205,6 +2205,28 @@
         "matchup": "NYJ @ MIA",
         "playText": "J.Sanders 62 yard field goal is No Good, Wide Right, Center-T.Hennessy, Holder-A.McNamara."
       }
+    },
+    "401873085:4018730854118": {
+      "playId": "4018730854118",
+      "eventId": "401873085",
+      "status": "posting",
+      "at": "2026-11-29T21:07:54.608Z",
+      "snapshot": {
+        "playId": "4018730854118",
+        "eventId": "401873085",
+        "kickType": "FG",
+        "result": "Blocked",
+        "kicker": "Riley Patterson",
+        "teamAbbr": "BAL",
+        "quarter": "Q4",
+        "clock": "0:16",
+        "awayAbbr": "BAL",
+        "homeAbbr": "HOU",
+        "awayScore": 23,
+        "homeScore": 23,
+        "matchup": "BAL @ HOU",
+        "playText": "R.Patterson 41 yard field goal is BLOCKED (D.Robinson), Center-N.Moore, Holder-R.Eckley, RECOVERED by HST-T.Smith at HST 32. T.Smith to HST 35 for 3 yards (E.Burke; R.Eckley)."
+      }
     }
   },
   "pending": {},
@@ -2223,5 +2245,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-11-29T19:49:51.738Z"
+  "updatedAt": "2026-11-29T21:07:54.608Z"
 }
