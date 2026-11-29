@@ -2136,6 +2136,28 @@
           "Joe Burrow 5 Yd Rush (Evan McPherson PAT Failed)"
         ]
       }
+    },
+    "401873090:4018730902284": {
+      "playId": "4018730902284",
+      "eventId": "401873090",
+      "status": "posting",
+      "at": "2026-11-29T19:31:51.974Z",
+      "snapshot": {
+        "playId": "4018730902284",
+        "eventId": "401873090",
+        "kickType": "FG",
+        "result": "Hit Right Upright",
+        "kicker": "Joey Slye",
+        "teamAbbr": "TEN",
+        "quarter": "Q2",
+        "clock": "0:02",
+        "awayAbbr": "TEN",
+        "homeAbbr": "JAX",
+        "awayScore": 10,
+        "homeScore": 28,
+        "matchup": "TEN @ JAX",
+        "playText": "J.Slye 43 yard field goal is No Good, Hit Right Upright, Center-M.Cox, Holder-T.Morstead."
+      }
     }
   },
   "pending": {},
@@ -2154,5 +2176,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-11-29T18:19:54.705Z"
+  "updatedAt": "2026-11-29T19:31:51.974Z"
 }
