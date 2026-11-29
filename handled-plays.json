@@ -2228,6 +2228,50 @@
         "matchup": "BAL @ HOU",
         "playText": "R.Patterson 41 yard field goal is BLOCKED (D.Robinson), Center-N.Moore, Holder-R.Eckley, RECOVERED by HST-T.Smith at HST 32. T.Smith to HST 35 for 3 yards (E.Burke; R.Eckley)."
       }
+    },
+    "401873092:4018730921677": {
+      "playId": "4018730921677",
+      "eventId": "401873092",
+      "status": "posting",
+      "at": "2026-11-29T22:37:52.182Z",
+      "snapshot": {
+        "playId": "4018730921677",
+        "eventId": "401873092",
+        "kickType": "FG",
+        "result": "Blocked",
+        "kicker": "Drew Stevens",
+        "teamAbbr": "WSH",
+        "quarter": "Q2",
+        "clock": "2:00",
+        "awayAbbr": "WSH",
+        "homeAbbr": "ARI",
+        "awayScore": 7,
+        "homeScore": 7,
+        "matchup": "WSH @ ARI",
+        "playText": "D.Stevens 34 yard field goal is BLOCKED (D.Stills), Center-T.Ott, Holder-T.Way, RECOVERED by ARZ-D.Taylor-Demerson at ARZ 14. D.Taylor-Demerson pushed ob at ARZ 34 for 20 yards (C.Yankoff)."
+      }
+    },
+    "401873091:4018730911567": {
+      "playId": "4018730911567",
+      "eventId": "401873091",
+      "status": "posting",
+      "at": "2026-11-29T22:37:52.182Z",
+      "snapshot": {
+        "playId": "4018730911567",
+        "eventId": "401873091",
+        "kickType": "FG",
+        "result": "Short",
+        "kicker": "Eddy Pineiro",
+        "teamAbbr": "SF",
+        "quarter": "Q2",
+        "clock": "5:55",
+        "awayAbbr": "SEA",
+        "homeAbbr": "SF",
+        "awayScore": 7,
+        "homeScore": 3,
+        "matchup": "SEA @ SF",
+        "playText": "E.Pineiro 58 yard field goal is No Good, Short, Center-J.Weeks, Holder-C.Waitman."
+      }
     }
   },
   "pending": {},
@@ -2246,5 +2290,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-11-29T21:07:56.056Z"
+  "updatedAt": "2026-11-29T22:37:52.182Z"
 }
