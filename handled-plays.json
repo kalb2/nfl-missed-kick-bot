@@ -2110,6 +2110,31 @@
         "matchup": "DEN @ PIT",
         "playText": "W.Lutz 53 yard field goal is No Good, Short, Center-M.Fraboni, Holder-J.Crawshaw."
       }
+    },
+    "401873087:401873087424": {
+      "playId": "401873087424",
+      "eventId": "401873087",
+      "status": "posting",
+      "at": "2026-11-29T18:19:53.266Z",
+      "snapshot": {
+        "playId": "401873087424",
+        "eventId": "401873087",
+        "kickType": "PAT",
+        "result": "Wide Left",
+        "kicker": "Evan McPherson",
+        "teamAbbr": "CIN",
+        "quarter": "Q1",
+        "clock": "9:04",
+        "awayAbbr": "NO",
+        "homeAbbr": "CIN",
+        "awayScore": 0,
+        "homeScore": 6,
+        "matchup": "NO @ CIN",
+        "playText": "(Shotgun) J.Burrow scrambles left tackle for 5 yards, TOUCHDOWN. E.McPherson extra point is No Good, Wide Left, Center-W.Wagner, Holder-R.Rehkow.",
+        "altPlayTexts": [
+          "Joe Burrow 5 Yd Rush (Evan McPherson PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2128,5 +2153,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-11-27T22:19:54.483Z"
+  "updatedAt": "2026-11-29T18:19:53.267Z"
 }
