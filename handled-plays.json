@@ -2297,6 +2297,28 @@
         "matchup": "CAR @ TB",
         "playText": "C.McLaughlin 50 yard field goal is No Good, Wide Left, Center-E.Deckers, Holder-R.Dixon."
       }
+    },
+    "401873094:4018730941184": {
+      "playId": "4018730941184",
+      "eventId": "401873094",
+      "status": "posting",
+      "at": "2026-12-01T02:06:20.997Z",
+      "snapshot": {
+        "playId": "4018730941184",
+        "eventId": "401873094",
+        "kickType": "FG",
+        "result": "Hit Left Upright",
+        "kicker": "Chase McLaughlin",
+        "teamAbbr": "TB",
+        "quarter": "Q2",
+        "clock": "10:08",
+        "awayAbbr": "CAR",
+        "homeAbbr": "TB",
+        "awayScore": 10,
+        "homeScore": 0,
+        "matchup": "CAR @ TB",
+        "playText": "C.McLaughlin 46 yard field goal is No Good, Hit Left Upright, Center-E.Deckers, Holder-R.Dixon."
+      }
     }
   },
   "pending": {},
@@ -2315,5 +2337,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-01T01:30:14.350Z"
+  "updatedAt": "2026-12-01T02:06:20.997Z"
 }
