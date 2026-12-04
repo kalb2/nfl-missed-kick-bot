@@ -2320,6 +2320,28 @@
         "matchup": "CAR @ TB",
         "playText": "C.McLaughlin 46 yard field goal is No Good, Hit Left Upright, Center-E.Deckers, Holder-R.Dixon."
       }
+    },
+    "401873096:401873096902": {
+      "playId": "401873096902",
+      "eventId": "401873096",
+      "status": "posting",
+      "at": "2026-12-04T01:53:53.914Z",
+      "snapshot": {
+        "playId": "401873096902",
+        "eventId": "401873096",
+        "kickType": "FG",
+        "result": "Wide Left",
+        "kicker": "Brandon McManus",
+        "teamAbbr": "LAR",
+        "quarter": "Q1",
+        "clock": "0:58",
+        "awayAbbr": "KC",
+        "homeAbbr": "LAR",
+        "awayScore": 0,
+        "homeScore": 0,
+        "matchup": "KC @ LAR",
+        "playText": "B.McManus 43 yard field goal is No Good, Wide Left, Center-J.Cardona, Holder-E.Evans."
+      }
     }
   },
   "pending": {},
@@ -2338,5 +2360,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-01T02:06:22.294Z"
+  "updatedAt": "2026-12-04T01:53:53.914Z"
 }
