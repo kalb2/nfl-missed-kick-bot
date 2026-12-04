@@ -2343,6 +2343,28 @@
         "matchup": "KC @ LAR",
         "playText": "B.McManus 43 yard field goal is No Good, Wide Left, Center-J.Cardona, Holder-E.Evans."
       }
+    },
+    "401873096:4018730963058": {
+      "playId": "4018730963058",
+      "eventId": "401873096",
+      "status": "posting",
+      "at": "2026-12-04T03:29:54.756Z",
+      "snapshot": {
+        "playId": "4018730963058",
+        "eventId": "401873096",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Justin Tucker",
+        "teamAbbr": "KC",
+        "quarter": "Q3",
+        "clock": "1:30",
+        "awayAbbr": "KC",
+        "homeAbbr": "LAR",
+        "awayScore": 9,
+        "homeScore": 10,
+        "matchup": "KC @ LAR",
+        "playText": "J.Tucker 49 yard field goal is No Good, Wide Right, Center-J.Winchester, Holder-M.Araiza."
+      }
     }
   },
   "pending": {},
@@ -2361,5 +2383,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-04T01:53:55.456Z"
+  "updatedAt": "2026-12-04T03:29:54.757Z"
 }
