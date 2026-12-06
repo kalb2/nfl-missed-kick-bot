@@ -2418,6 +2418,31 @@
           "Trevor Lawrence 9 Yd Rush (Cam Little PAT Failed)"
         ]
       }
+    },
+    "401873095:4018730951920": {
+      "playId": "4018730951920",
+      "eventId": "401873095",
+      "status": "posting",
+      "at": "2026-12-06T19:19:53.227Z",
+      "snapshot": {
+        "playId": "4018730951920",
+        "eventId": "401873095",
+        "kickType": "PAT",
+        "result": "Wide Left",
+        "kicker": "Dominic Zvada",
+        "teamAbbr": "NYG",
+        "quarter": "Q2",
+        "clock": "2:06",
+        "awayAbbr": "SF",
+        "homeAbbr": "NYG",
+        "awayScore": 13,
+        "homeScore": 16,
+        "matchup": "SF @ NYG",
+        "playText": "J.McCarthy pass short right to D.Singletary for 5 yards, TOUCHDOWN. D.Zvada extra point is No Good, Wide Left, Center-B.Mann, Holder-J.Stout.",
+        "altPlayTexts": [
+          "Devin Singletary 5 Yd pass from J.J. McCarthy (Dominic Zvada PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2436,5 +2461,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-06T18:31:53.469Z"
+  "updatedAt": "2026-12-06T19:19:53.227Z"
 }
