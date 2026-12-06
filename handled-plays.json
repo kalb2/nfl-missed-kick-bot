@@ -2467,6 +2467,28 @@
         "matchup": "DET @ ATL",
         "playText": "J.Bates 63 yard field goal is No Good, Wide Right, Center-H.Hatten, Holder-J.Fox."
       }
+    },
+    "401873100:4018731003592": {
+      "playId": "4018731003592",
+      "eventId": "401873100",
+      "status": "posting",
+      "at": "2026-12-06T20:43:52.079Z",
+      "snapshot": {
+        "playId": "4018731003592",
+        "eventId": "401873100",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Cairo Santos",
+        "teamAbbr": "CHI",
+        "quarter": "Q4",
+        "clock": "13:13",
+        "awayAbbr": "JAX",
+        "homeAbbr": "CHI",
+        "awayScore": 9,
+        "homeScore": 17,
+        "matchup": "JAX @ CHI",
+        "playText": "C.Santos 48 yard field goal is No Good, Wide Right, Center-S.Daly, Holder-T.Taylor."
+      }
     }
   },
   "pending": {},
@@ -2485,5 +2507,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-06T19:37:53.445Z"
+  "updatedAt": "2026-12-06T20:43:52.079Z"
 }
