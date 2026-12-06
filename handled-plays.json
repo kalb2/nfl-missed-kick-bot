@@ -2444,6 +2444,28 @@
           "Devin Singletary 5 Yd pass from J.J. McCarthy (Dominic Zvada PAT Failed)"
         ]
       }
+    },
+    "401873098:4018730982228": {
+      "playId": "4018730982228",
+      "eventId": "401873098",
+      "status": "posting",
+      "at": "2026-12-06T19:37:51.518Z",
+      "snapshot": {
+        "playId": "4018730982228",
+        "eventId": "401873098",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Jake Bates",
+        "teamAbbr": "DET",
+        "quarter": "Q2",
+        "clock": "0:04",
+        "awayAbbr": "DET",
+        "homeAbbr": "ATL",
+        "awayScore": 7,
+        "homeScore": 2,
+        "matchup": "DET @ ATL",
+        "playText": "J.Bates 63 yard field goal is No Good, Wide Right, Center-H.Hatten, Holder-J.Fox."
+      }
     }
   },
   "pending": {},
@@ -2462,5 +2484,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-06T19:19:55.060Z"
+  "updatedAt": "2026-12-06T19:37:51.518Z"
 }
