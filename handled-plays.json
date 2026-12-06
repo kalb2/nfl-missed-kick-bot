@@ -2366,6 +2366,31 @@
         "matchup": "KC @ LAR",
         "playText": "J.Tucker 49 yard field goal is No Good, Wide Right, Center-J.Winchester, Holder-M.Araiza."
       }
+    },
+    "401873095:401873095473": {
+      "playId": "401873095473",
+      "eventId": "401873095",
+      "status": "posting",
+      "at": "2026-12-06T18:25:49.820Z",
+      "snapshot": {
+        "playId": "401873095473",
+        "eventId": "401873095",
+        "kickType": "PAT",
+        "result": "Wide Right",
+        "kicker": "Eddy Pineiro",
+        "teamAbbr": "SF",
+        "quarter": "Q1",
+        "clock": "9:21",
+        "awayAbbr": "SF",
+        "homeAbbr": "NYG",
+        "awayScore": 6,
+        "homeScore": 3,
+        "matchup": "SF @ NYG",
+        "playText": "B.Purdy pass short right to L.Farrell for 1 yard, TOUCHDOWN. E.Pineiro extra point is No Good, Wide Right, Center-J.Weeks, Holder-C.Waitman.",
+        "altPlayTexts": [
+          "Luke Farrell 1 Yd pass from Brock Purdy (Eddy Pineiro PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2384,5 +2409,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-04T03:29:56.597Z"
+  "updatedAt": "2026-12-06T18:25:49.821Z"
 }
