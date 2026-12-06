@@ -2392,6 +2392,31 @@
           "Luke Farrell 1 Yd pass from Brock Purdy (Eddy Pineiro PAT Failed)"
         ]
       }
+    },
+    "401873100:401873100709": {
+      "playId": "401873100709",
+      "eventId": "401873100",
+      "status": "posting",
+      "at": "2026-12-06T18:31:51.856Z",
+      "snapshot": {
+        "playId": "401873100709",
+        "eventId": "401873100",
+        "kickType": "PAT",
+        "result": "Hit Left Upright",
+        "kicker": "Cam Little",
+        "teamAbbr": "JAX",
+        "quarter": "Q1",
+        "clock": "3:42",
+        "awayAbbr": "JAX",
+        "homeAbbr": "CHI",
+        "awayScore": 6,
+        "homeScore": 0,
+        "matchup": "JAX @ CHI",
+        "playText": "(Shotgun) T.Lawrence left end for 9 yards, TOUCHDOWN. C.Little extra point is No Good, Hit Left Upright, Center-R.Matiscik, Holder-L.Cooke.PENALTY on JAX-E.Cleveland, Unnecessary Roughness, 15 yards, enforced between downs.",
+        "altPlayTexts": [
+          "Trevor Lawrence 9 Yd Rush (Cam Little PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2410,5 +2435,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-06T18:25:51.437Z"
+  "updatedAt": "2026-12-06T18:31:51.857Z"
 }
