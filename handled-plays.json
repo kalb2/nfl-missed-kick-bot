@@ -2490,6 +2490,28 @@
         "matchup": "JAX @ CHI",
         "playText": "C.Santos 48 yard field goal is No Good, Wide Right, Center-S.Daly, Holder-T.Taylor."
       }
+    },
+    "401873106:4018731064055": {
+      "playId": "4018731064055",
+      "eventId": "401873106",
+      "status": "posting",
+      "at": "2026-12-07T00:25:52.996Z",
+      "snapshot": {
+        "playId": "4018731064055",
+        "eventId": "401873106",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Will Reichard",
+        "teamAbbr": "MIN",
+        "quarter": "Q4",
+        "clock": "3:06",
+        "awayAbbr": "CAR",
+        "homeAbbr": "MIN",
+        "awayScore": 17,
+        "homeScore": 30,
+        "matchup": "CAR @ MIN",
+        "playText": "W.Reichard 46 yard field goal is No Good, Wide Right, Center-A.DePaola, Holder-B.Thorson."
+      }
     }
   },
   "pending": {},
@@ -2508,5 +2530,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-06T20:43:54.127Z"
+  "updatedAt": "2026-12-07T00:25:52.996Z"
 }
