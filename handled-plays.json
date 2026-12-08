@@ -2536,6 +2536,31 @@
         "matchup": "HOU @ PIT",
         "playText": "K.Fairbairn 56 yard field goal is No Good, Wide Right, Center-A.Brinkman, Holder-K.Kroeger."
       }
+    },
+    "401873108:4018731081744": {
+      "playId": "4018731081744",
+      "eventId": "401873108",
+      "status": "posting",
+      "at": "2026-12-08T02:30:18.882Z",
+      "snapshot": {
+        "playId": "4018731081744",
+        "eventId": "401873108",
+        "kickType": "PAT",
+        "result": "Wide Left",
+        "kicker": "Jason Myers",
+        "teamAbbr": "SEA",
+        "quarter": "Q2",
+        "clock": "4:09",
+        "awayAbbr": "DAL",
+        "homeAbbr": "SEA",
+        "awayScore": 10,
+        "homeScore": 27,
+        "matchup": "DAL @ SEA",
+        "playText": "O.Oluwatimi and B.Hart reported in as eligible. Direct snap to A.Barner.  A.Barner left guard for 1 yard, TOUCHDOWN. J.Myers extra point is No Good, Wide Left, Center-J.Bobenmoyer, Holder-M.Dickson.",
+        "altPlayTexts": [
+          "AJ Barner 1 Yd Rush (Jason Myers PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2554,5 +2579,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-07T03:37:59.726Z"
+  "updatedAt": "2026-12-08T02:30:18.883Z"
 }
