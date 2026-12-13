@@ -2686,6 +2686,28 @@
         "matchup": "IND @ PHI",
         "playText": "S.Shrader 61 yard field goal is No Good, Wide Right, Center-L.Rhodes, Holder-R.Sanchez."
       }
+    },
+    "401873110:4018731103097": {
+      "playId": "4018731103097",
+      "eventId": "401873110",
+      "status": "posting",
+      "at": "2026-12-13T20:25:50.210Z",
+      "snapshot": {
+        "playId": "4018731103097",
+        "eventId": "401873110",
+        "kickType": "FG",
+        "result": "Wide Left",
+        "kicker": "Jake Moody",
+        "teamAbbr": "ATL",
+        "quarter": "Q4",
+        "clock": "12:13",
+        "awayAbbr": "ATL",
+        "homeAbbr": "CLE",
+        "awayScore": 6,
+        "homeScore": 24,
+        "matchup": "ATL @ CLE",
+        "playText": " J.Moody 33 yard field goal is No Good, Wide Left, Center-L.McCullough, Holder-J.Bailey."
+      }
     }
   },
   "pending": {},
@@ -2704,5 +2726,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-13T19:37:55.129Z"
+  "updatedAt": "2026-12-13T20:25:50.210Z"
 }
