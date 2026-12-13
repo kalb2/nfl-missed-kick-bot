@@ -2562,6 +2562,31 @@
           "AJ Barner 1 Yd Rush (Jason Myers PAT Failed)"
         ]
       }
+    },
+    "401873116:401873116497": {
+      "playId": "401873116497",
+      "eventId": "401873116",
+      "status": "posting",
+      "at": "2026-12-13T18:25:51.045Z",
+      "snapshot": {
+        "playId": "401873116497",
+        "eventId": "401873116",
+        "kickType": "PAT",
+        "result": "Wide Right",
+        "kicker": "Riley Patterson",
+        "teamAbbr": "BAL",
+        "quarter": "Q1",
+        "clock": "8:38",
+        "awayAbbr": "TB",
+        "homeAbbr": "BAL",
+        "awayScore": 0,
+        "homeScore": 6,
+        "matchup": "TB @ BAL",
+        "playText": "J.Brissett pass short right to J.Cuevas for 4 yards, TOUCHDOWN. TB-J.Trotter was injured during the play. R.Patterson extra point is No Good, Wide Right, Center-N.Moore, Holder-R.Eckley.",
+        "altPlayTexts": [
+          "Josh Cuevas 4 Yd pass from Jacoby Brissett (Riley Patterson PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2580,5 +2605,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-08T02:30:20.693Z"
+  "updatedAt": "2026-12-13T18:25:51.045Z"
 }
