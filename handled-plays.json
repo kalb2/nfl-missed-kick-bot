@@ -2709,6 +2709,53 @@
         "matchup": "ATL @ CLE",
         "playText": " J.Moody 33 yard field goal is No Good, Wide Left, Center-L.McCullough, Holder-J.Bailey."
       }
+    },
+    "401873114:4018731143721": {
+      "playId": "4018731143721",
+      "eventId": "401873114",
+      "status": "posting",
+      "at": "2026-12-13T20:43:52.382Z",
+      "snapshot": {
+        "playId": "4018731143721",
+        "eventId": "401873114",
+        "kickType": "FG",
+        "result": "Wide Left",
+        "kicker": "Spencer Shrader",
+        "teamAbbr": "IND",
+        "quarter": "Q4",
+        "clock": "2:58",
+        "awayAbbr": "IND",
+        "homeAbbr": "PHI",
+        "awayScore": 27,
+        "homeScore": 0,
+        "matchup": "IND @ PHI",
+        "playText": "S.Shrader 55 yard field goal is No Good, Wide Left, Center-L.Rhodes, Holder-R.Sanchez."
+      }
+    },
+    "401873113:4018731133663": {
+      "playId": "4018731133663",
+      "eventId": "401873113",
+      "status": "posting",
+      "at": "2026-12-13T20:43:52.382Z",
+      "snapshot": {
+        "playId": "4018731133663",
+        "eventId": "401873113",
+        "kickType": "PAT",
+        "result": "Blocked",
+        "kicker": "Drew Stevens",
+        "teamAbbr": "WSH",
+        "quarter": "Q4",
+        "clock": "3:31",
+        "awayAbbr": "HOU",
+        "homeAbbr": "WSH",
+        "awayScore": 19,
+        "homeScore": 19,
+        "matchup": "HOU @ WSH",
+        "playText": "(Shotgun) J.Daniels pass short left to J.Bates for 5 yards, TOUCHDOWN. D.Stevens extra point is Blocked (L.Hall), Center-T.Ott, Holder-T.Way.",
+        "altPlayTexts": [
+          "John Bates 5 Yd pass from Jayden Daniels (Drew Stevens PAT blocked)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2727,5 +2774,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-13T20:25:51.865Z"
+  "updatedAt": "2026-12-13T20:43:52.382Z"
 }
