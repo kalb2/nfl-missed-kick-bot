@@ -2640,6 +2640,50 @@
           "Drake London 16 Yd pass from Andy Dalton (Jake Moody PAT blocked)"
         ]
       }
+    },
+    "401873112:4018731122214": {
+      "playId": "4018731122214",
+      "eventId": "401873112",
+      "status": "posting",
+      "at": "2026-12-13T19:37:53.302Z",
+      "snapshot": {
+        "playId": "4018731122214",
+        "eventId": "401873112",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Jason Sanders",
+        "teamAbbr": "NYJ",
+        "quarter": "Q2",
+        "clock": "0:02",
+        "awayAbbr": "DEN",
+        "homeAbbr": "NYJ",
+        "awayScore": 10,
+        "homeScore": 9,
+        "matchup": "DEN @ NYJ",
+        "playText": "J.Sanders 48 yard field goal is No Good, Wide Right, Center-T.Hennessy, Holder-A.McNamara."
+      }
+    },
+    "401873114:4018731142243": {
+      "playId": "4018731142243",
+      "eventId": "401873114",
+      "status": "posting",
+      "at": "2026-12-13T19:37:53.302Z",
+      "snapshot": {
+        "playId": "4018731142243",
+        "eventId": "401873114",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Spencer Shrader",
+        "teamAbbr": "IND",
+        "quarter": "Q2",
+        "clock": "0:03",
+        "awayAbbr": "IND",
+        "homeAbbr": "PHI",
+        "awayScore": 17,
+        "homeScore": 0,
+        "matchup": "IND @ PHI",
+        "playText": "S.Shrader 61 yard field goal is No Good, Wide Right, Center-L.Rhodes, Holder-R.Sanchez."
+      }
     }
   },
   "pending": {},
@@ -2658,5 +2702,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-13T19:19:52.647Z"
+  "updatedAt": "2026-12-13T19:37:53.302Z"
 }
