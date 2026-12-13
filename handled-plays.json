@@ -2758,6 +2758,28 @@
           "John Bates 5 Yd pass from Jayden Daniels (Drew Stevens PAT blocked)"
         ]
       }
+    },
+    "401873121:4018731211397": {
+      "playId": "4018731211397",
+      "eventId": "401873121",
+      "status": "posting",
+      "at": "2026-12-13T22:25:53.105Z",
+      "snapshot": {
+        "playId": "4018731211397",
+        "eventId": "401873121",
+        "kickType": "FG",
+        "result": "Wide Left",
+        "kicker": "Dominic Zvada",
+        "teamAbbr": "NYG",
+        "quarter": "Q2",
+        "clock": "6:24",
+        "awayAbbr": "NYG",
+        "homeAbbr": "SEA",
+        "awayScore": 7,
+        "homeScore": 10,
+        "matchup": "NYG @ SEA",
+        "playText": "D.Zvada 47 yard field goal is No Good, Wide Left, Center-B.Mann, Holder-J.Stout."
+      }
     }
   },
   "pending": {},
@@ -2776,5 +2798,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-13T20:43:54.417Z"
+  "updatedAt": "2026-12-13T22:25:53.105Z"
 }
