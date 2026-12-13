@@ -2588,6 +2588,31 @@
           "Josh Cuevas 4 Yd pass from Jacoby Brissett (Riley Patterson PAT Failed)"
         ]
       }
+    },
+    "401873111:4018731111165": {
+      "playId": "4018731111165",
+      "eventId": "401873111",
+      "status": "posting",
+      "at": "2026-12-13T18:49:52.324Z",
+      "snapshot": {
+        "playId": "4018731111165",
+        "eventId": "401873111",
+        "kickType": "PAT",
+        "result": "Wide Right",
+        "kicker": "Cairo Santos",
+        "teamAbbr": "CHI",
+        "quarter": "Q2",
+        "clock": "12:30",
+        "awayAbbr": "CHI",
+        "homeAbbr": "MIA",
+        "awayScore": 16,
+        "homeScore": 3,
+        "matchup": "CHI @ MIA",
+        "playText": "K.Monangai left guard for 1 yard, TOUCHDOWN. C.Santos extra point is No Good, Wide Right, Center-S.Daly, Holder-T.Taylor.",
+        "altPlayTexts": [
+          "Kyle Monangai 1 Yd Rush (Cairo Santos PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2606,5 +2631,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-13T18:25:52.596Z"
+  "updatedAt": "2026-12-13T18:49:52.324Z"
 }
