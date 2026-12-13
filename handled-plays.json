@@ -2781,6 +2781,28 @@
         "matchup": "NYG @ SEA",
         "playText": "D.Zvada 47 yard field goal is No Good, Wide Left, Center-B.Mann, Holder-J.Stout."
       }
+    },
+    "401873118:4018731183428": {
+      "playId": "4018731183428",
+      "eventId": "401873118",
+      "status": "posting",
+      "at": "2026-12-13T23:31:50.280Z",
+      "snapshot": {
+        "playId": "4018731183428",
+        "eventId": "401873118",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Matt Gay",
+        "teamAbbr": "LV",
+        "quarter": "Q4",
+        "clock": "12:36",
+        "awayAbbr": "LAC",
+        "homeAbbr": "LV",
+        "awayScore": 27,
+        "homeScore": 12,
+        "matchup": "LAC @ LV",
+        "playText": "M.Gay 49 yard field goal is No Good, Wide Right, Center-A.Ward, Holder-A.Cole."
+      }
     }
   },
   "pending": {},
@@ -2799,5 +2821,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-13T22:25:54.735Z"
+  "updatedAt": "2026-12-13T23:31:50.280Z"
 }
