@@ -2804,6 +2804,28 @@
         "matchup": "LAC @ LV",
         "playText": "M.Gay 49 yard field goal is No Good, Wide Right, Center-A.Ward, Holder-A.Cole."
       }
+    },
+    "401873120:4018731203134": {
+      "playId": "4018731203134",
+      "eventId": "401873120",
+      "status": "posting",
+      "at": "2026-12-13T23:55:51.678Z",
+      "snapshot": {
+        "playId": "4018731203134",
+        "eventId": "401873120",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Eddy Pineiro",
+        "teamAbbr": "SF",
+        "quarter": "Q4",
+        "clock": "7:28",
+        "awayAbbr": "LAR",
+        "homeAbbr": "SF",
+        "awayScore": 9,
+        "homeScore": 27,
+        "matchup": "LAR @ SF",
+        "playText": " E.Pineiro 45 yard field goal is No Good, Wide Right, Center-J.Weeks, Holder-C.Waitman."
+      }
     }
   },
   "pending": {},
@@ -2822,5 +2844,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-13T23:31:51.921Z"
+  "updatedAt": "2026-12-13T23:55:51.678Z"
 }
