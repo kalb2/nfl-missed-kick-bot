@@ -2902,6 +2902,31 @@
         "matchup": "BUF @ GB",
         "playText": "T.Smack 59 yard field goal is No Good, Short, Center-M.Orzech, Holder-D.Whelan."
       }
+    },
+    "401873122:4018731224240": {
+      "playId": "4018731224240",
+      "eventId": "401873122",
+      "status": "posting",
+      "at": "2026-12-14T04:43:53.223Z",
+      "snapshot": {
+        "playId": "4018731224240",
+        "eventId": "401873122",
+        "kickType": "PAT",
+        "result": "Wide Left",
+        "kicker": "Tyler Bass",
+        "teamAbbr": "BUF",
+        "quarter": "Q4",
+        "clock": "0:21",
+        "awayAbbr": "BUF",
+        "homeAbbr": "GB",
+        "awayScore": 40,
+        "homeScore": 37,
+        "matchup": "BUF @ GB",
+        "playText": "J.Allen left guard for 1 yard, TOUCHDOWN. Penalty on GB-C.McClellan, Defensive Offside, declined. T.Bass extra point is No Good, Wide Left, Center-R.Ferguson, Holder-T.Doman.",
+        "altPlayTexts": [
+          "Josh Allen 1 Yd Rush (Tyler Bass PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2920,5 +2945,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-14T03:49:56.879Z"
+  "updatedAt": "2026-12-14T04:43:53.223Z"
 }
