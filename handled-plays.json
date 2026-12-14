@@ -2853,6 +2853,31 @@
           "Matthew Golden 38 Yd pass from Jordan Love (Trey Smack PAT Failed)"
         ]
       }
+    },
+    "401873122:4018731222230": {
+      "playId": "4018731222230",
+      "eventId": "401873122",
+      "status": "posting",
+      "at": "2026-12-14T03:01:55.173Z",
+      "snapshot": {
+        "playId": "4018731222230",
+        "eventId": "401873122",
+        "kickType": "PAT",
+        "result": "Wide Left",
+        "kicker": "Tyler Bass",
+        "teamAbbr": "BUF",
+        "quarter": "Q2",
+        "clock": "0:08",
+        "awayAbbr": "BUF",
+        "homeAbbr": "GB",
+        "awayScore": 13,
+        "homeScore": 23,
+        "matchup": "BUF @ GB",
+        "playText": "(Shotgun) J.Allen pass short left to K.Shakir for 5 yards, TOUCHDOWN. T.Bass extra point is No Good, Wide Left, Center-R.Ferguson, Holder-T.Doman.",
+        "altPlayTexts": [
+          "Khalil Shakir 5 Yd pass from Josh Allen (Tyler Bass PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2871,5 +2896,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-14T02:49:54.272Z"
+  "updatedAt": "2026-12-14T03:01:55.174Z"
 }
