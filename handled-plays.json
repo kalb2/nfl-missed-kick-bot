@@ -2827,6 +2827,31 @@
         "matchup": "LAR @ SF",
         "playText": " E.Pineiro 45 yard field goal is No Good, Wide Right, Center-J.Weeks, Holder-C.Waitman."
       }
+    },
+    "401873122:4018731221869": {
+      "playId": "4018731221869",
+      "eventId": "401873122",
+      "status": "posting",
+      "at": "2026-12-14T02:49:52.551Z",
+      "snapshot": {
+        "playId": "4018731221869",
+        "eventId": "401873122",
+        "kickType": "PAT",
+        "result": "Wide Right",
+        "kicker": "Trey Smack",
+        "teamAbbr": "GB",
+        "quarter": "Q2",
+        "clock": "2:49",
+        "awayAbbr": "BUF",
+        "homeAbbr": "GB",
+        "awayScore": 7,
+        "homeScore": 23,
+        "matchup": "BUF @ GB",
+        "playText": "(Shotgun) J.Love pass short middle to M.Golden for 38 yards, TOUCHDOWN. T.Smack extra point is No Good, Wide Right, Center-M.Orzech, Holder-D.Whelan.",
+        "altPlayTexts": [
+          "Matthew Golden 38 Yd pass from Jordan Love (Trey Smack PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2845,5 +2870,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-13T23:55:53.230Z"
+  "updatedAt": "2026-12-14T02:49:52.551Z"
 }
