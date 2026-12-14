@@ -2879,6 +2879,28 @@
           "Khalil Shakir 5 Yd pass from Josh Allen (Tyler Bass PAT Failed)"
         ]
       }
+    },
+    "401873122:4018731223014": {
+      "playId": "4018731223014",
+      "eventId": "401873122",
+      "status": "posting",
+      "at": "2026-12-14T03:49:55.024Z",
+      "snapshot": {
+        "playId": "4018731223014",
+        "eventId": "401873122",
+        "kickType": "FG",
+        "result": "Short",
+        "kicker": "Trey Smack",
+        "teamAbbr": "GB",
+        "quarter": "Q3",
+        "clock": "3:20",
+        "awayAbbr": "BUF",
+        "homeAbbr": "GB",
+        "awayScore": 20,
+        "homeScore": 30,
+        "matchup": "BUF @ GB",
+        "playText": "T.Smack 59 yard field goal is No Good, Short, Center-M.Orzech, Holder-D.Whelan."
+      }
     }
   },
   "pending": {},
@@ -2897,5 +2919,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-14T03:01:56.942Z"
+  "updatedAt": "2026-12-14T03:49:55.024Z"
 }
