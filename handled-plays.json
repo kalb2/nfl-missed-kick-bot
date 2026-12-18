@@ -2928,6 +2928,28 @@
           "Josh Allen 1 Yd Rush (Tyler Bass PAT Failed)"
         ]
       }
+    },
+    "401873124:4018731242262": {
+      "playId": "4018731242262",
+      "eventId": "401873124",
+      "status": "posting",
+      "at": "2026-12-18T02:48:15.009Z",
+      "snapshot": {
+        "playId": "4018731242262",
+        "eventId": "401873124",
+        "kickType": "FG",
+        "result": "Short",
+        "kicker": "Cameron Dicker",
+        "teamAbbr": "LAC",
+        "quarter": "Q2",
+        "clock": "0:03",
+        "awayAbbr": "SF",
+        "homeAbbr": "LAC",
+        "awayScore": 21,
+        "homeScore": 7,
+        "matchup": "SF @ LAC",
+        "playText": "C.Dicker 61 yard field goal is No Good, Short, Center-J.Harris, Holder-J.Scott."
+      }
     }
   },
   "pending": {},
@@ -2946,5 +2968,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-14T04:43:55.029Z"
+  "updatedAt": "2026-12-18T02:48:15.009Z"
 }
