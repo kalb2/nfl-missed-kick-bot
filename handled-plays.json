@@ -2974,6 +2974,31 @@
         "matchup": "SF @ LAC",
         "playText": "E.Pineiro 52 yard field goal is No Good, Hit Right Upright, Center-J.Weeks, Holder-C.Waitman."
       }
+    },
+    "401873124:4018731244436": {
+      "playId": "4018731244436",
+      "eventId": "401873124",
+      "status": "posting",
+      "at": "2026-12-18T04:23:58.048Z",
+      "snapshot": {
+        "playId": "4018731244436",
+        "eventId": "401873124",
+        "kickType": "FG",
+        "result": "Blocked",
+        "kicker": "Eddy Pineiro",
+        "teamAbbr": "SF",
+        "quarter": "Q4",
+        "clock": "1:18",
+        "awayAbbr": "SF",
+        "homeAbbr": "LAC",
+        "awayScore": 31,
+        "homeScore": 21,
+        "matchup": "SF @ LAC",
+        "playText": "E.Pineiro 40 yard field goal is BLOCKED (A.Smith), Center-J.Weeks, Holder-C.Waitman, RECOVERED by LAC-D.Jackson at LAC 46. D.Jackson for 54 yards, TOUCHDOWN. TWO-POINT CONVERSION ATTEMPT. J.Herbert pass to L.McConkey is incomplete. ATTEMPT FAILS.",
+        "altPlayTexts": [
+          "Donte Jackson 54 Yd Blocked FG Return (Two-Point Pass Conversion Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -2992,5 +3017,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-18T03:47:55.947Z"
+  "updatedAt": "2026-12-18T04:23:58.049Z"
 }
