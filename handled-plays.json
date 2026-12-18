@@ -2951,6 +2951,28 @@
         "matchup": "SF @ LAC",
         "playText": "C.Dicker 61 yard field goal is No Good, Short, Center-J.Harris, Holder-J.Scott."
       }
+    },
+    "401873124:4018731243399": {
+      "playId": "4018731243399",
+      "eventId": "401873124",
+      "status": "posting",
+      "at": "2026-12-18T03:47:54.308Z",
+      "snapshot": {
+        "playId": "4018731243399",
+        "eventId": "401873124",
+        "kickType": "FG",
+        "result": "Hit Right Upright",
+        "kicker": "Eddy Pineiro",
+        "teamAbbr": "SF",
+        "quarter": "Q4",
+        "clock": "14:19",
+        "awayAbbr": "SF",
+        "homeAbbr": "LAC",
+        "awayScore": 28,
+        "homeScore": 7,
+        "matchup": "SF @ LAC",
+        "playText": "E.Pineiro 52 yard field goal is No Good, Hit Right Upright, Center-J.Weeks, Holder-C.Waitman."
+      }
     }
   },
   "pending": {},
@@ -2969,5 +2991,5 @@
       "issue": 22
     }
   },
-  "updatedAt": "2026-12-18T02:48:16.635Z"
+  "updatedAt": "2026-12-18T03:47:54.308Z"
 }
