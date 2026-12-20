@@ -3026,6 +3026,28 @@
           "DJ Moore 22 Yd pass from Josh Allen (Tyler Bass PAT Failed)"
         ]
       }
+    },
+    "401873126:4018731261852": {
+      "playId": "4018731261852",
+      "eventId": "401873126",
+      "status": "posting",
+      "at": "2026-12-20T02:43:59.171Z",
+      "snapshot": {
+        "playId": "4018731261852",
+        "eventId": "401873126",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Cairo Santos",
+        "teamAbbr": "CHI",
+        "quarter": "Q2",
+        "clock": "0:34",
+        "awayAbbr": "CHI",
+        "homeAbbr": "BUF",
+        "awayScore": 14,
+        "homeScore": 9,
+        "matchup": "CHI @ BUF",
+        "playText": "C.Santos 50 yard field goal is No Good, Wide Right, Center-S.Daly, Holder-T.Taylor."
+      }
     }
   },
   "pending": {},
@@ -3049,5 +3071,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-20T01:56:08.797Z"
+  "updatedAt": "2026-12-20T02:43:59.171Z"
 }
