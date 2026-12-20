@@ -3072,6 +3072,28 @@
         "matchup": "ATL @ WSH",
         "playText": "D.Stevens 54 yard field goal is No Good, Wide Left, Center-T.Ott, Holder-T.Way."
       }
+    },
+    "401873134:4018731341500": {
+      "playId": "4018731341500",
+      "eventId": "401873134",
+      "status": "posting",
+      "at": "2026-12-20T19:02:14.204Z",
+      "snapshot": {
+        "playId": "4018731341500",
+        "eventId": "401873134",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Charlie Smyth",
+        "teamAbbr": "NO",
+        "quarter": "Q2",
+        "clock": "7:12",
+        "awayAbbr": "NO",
+        "homeAbbr": "TB",
+        "awayScore": 3,
+        "homeScore": 7,
+        "matchup": "NO @ TB",
+        "playText": "C.Smyth 38 yard field goal is No Good, Wide Right, Center-Z.Wood, Holder-R.Wright."
+      }
     }
   },
   "pending": {},
@@ -3095,5 +3117,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-20T18:31:58.526Z"
+  "updatedAt": "2026-12-20T19:02:14.204Z"
 }
