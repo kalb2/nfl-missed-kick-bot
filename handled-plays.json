@@ -3000,6 +3000,31 @@
           "Donte Jackson 54 Yd Blocked FG Return (Two-Point Pass Conversion Failed)"
         ]
       }
+    },
+    "401873126:401873126806": {
+      "playId": "401873126806",
+      "eventId": "401873126",
+      "status": "posting",
+      "at": "2026-12-20T01:56:07.151Z",
+      "snapshot": {
+        "playId": "401873126806",
+        "eventId": "401873126",
+        "kickType": "PAT",
+        "result": "Wide Left",
+        "kicker": "Tyler Bass",
+        "teamAbbr": "BUF",
+        "quarter": "Q1",
+        "clock": "2:10",
+        "awayAbbr": "CHI",
+        "homeAbbr": "BUF",
+        "awayScore": 14,
+        "homeScore": 6,
+        "matchup": "CHI @ BUF",
+        "playText": "(Shotgun) J.Allen pass deep middle to D.Moore for 22 yards, TOUCHDOWN. T.Bass extra point is No Good, Wide Left, Center-R.Ferguson, Holder-T.Doman.",
+        "altPlayTexts": [
+          "DJ Moore 22 Yd pass from Josh Allen (Tyler Bass PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -3023,5 +3048,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-18T04:42:15.786Z"
+  "updatedAt": "2026-12-20T01:56:07.151Z"
 }
