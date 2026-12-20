@@ -3141,6 +3141,31 @@
         "matchup": "NO @ TB",
         "playText": "C.Smyth 51 yard field goal is No Good, Wide Right, Center-Z.Wood, Holder-R.Wright."
       }
+    },
+    "401873136:4018731361025": {
+      "playId": "4018731361025",
+      "eventId": "401873136",
+      "status": "posting",
+      "at": "2026-12-20T22:13:57.864Z",
+      "snapshot": {
+        "playId": "4018731361025",
+        "eventId": "401873136",
+        "kickType": "PAT",
+        "result": "Wide Right",
+        "kicker": "Brandon Aubrey",
+        "teamAbbr": "DAL",
+        "quarter": "Q2",
+        "clock": "10:36",
+        "awayAbbr": "DAL",
+        "homeAbbr": "LAR",
+        "awayScore": 6,
+        "homeScore": 0,
+        "matchup": "DAL @ LAR",
+        "playText": "D.Prescott up the middle for 1 yard, TOUCHDOWN. B.Aubrey extra point is No Good, Wide Right, Center-T.Sieg, Holder-B.Anger.",
+        "altPlayTexts": [
+          "Dak Prescott 1 Yd Rush (Brandon Aubrey PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -3164,5 +3189,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-20T20:55:57.235Z"
+  "updatedAt": "2026-12-20T22:13:57.864Z"
 }
