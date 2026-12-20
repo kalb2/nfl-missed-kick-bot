@@ -3049,6 +3049,28 @@
         "matchup": "CHI @ BUF",
         "playText": "C.Santos 50 yard field goal is No Good, Wide Right, Center-S.Daly, Holder-T.Taylor."
       }
+    },
+    "401873127:401873127734": {
+      "playId": "401873127734",
+      "eventId": "401873127",
+      "status": "posting",
+      "at": "2026-12-20T18:31:57.055Z",
+      "snapshot": {
+        "playId": "401873127734",
+        "eventId": "401873127",
+        "kickType": "FG",
+        "result": "Wide Left",
+        "kicker": "Drew Stevens",
+        "teamAbbr": "WSH",
+        "quarter": "Q1",
+        "clock": "2:28",
+        "awayAbbr": "ATL",
+        "homeAbbr": "WSH",
+        "awayScore": 0,
+        "homeScore": 0,
+        "matchup": "ATL @ WSH",
+        "playText": "D.Stevens 54 yard field goal is No Good, Wide Left, Center-T.Ott, Holder-T.Way."
+      }
     }
   },
   "pending": {},
@@ -3072,5 +3094,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-20T02:44:00.762Z"
+  "updatedAt": "2026-12-20T18:31:57.056Z"
 }
