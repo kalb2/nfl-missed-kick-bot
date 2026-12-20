@@ -3190,6 +3190,31 @@
         "matchup": "NYJ @ ARI",
         "playText": "C.Ryland 22 yard field goal is BLOCKED (K.Enagbare), Center-C.Kreiter, Holder-B.Gillikin."
       }
+    },
+    "401873136:4018731362391": {
+      "playId": "4018731362391",
+      "eventId": "401873136",
+      "status": "posting",
+      "at": "2026-12-20T23:25:53.316Z",
+      "snapshot": {
+        "playId": "4018731362391",
+        "eventId": "401873136",
+        "kickType": "PAT",
+        "result": "Wide Left",
+        "kicker": "Brandon McManus",
+        "teamAbbr": "LAR",
+        "quarter": "Q3",
+        "clock": "5:33",
+        "awayAbbr": "DAL",
+        "homeAbbr": "LAR",
+        "awayScore": 13,
+        "homeScore": 16,
+        "matchup": "DAL @ LAR",
+        "playText": "X.Smith left end for 5 yards, TOUCHDOWN. B.McManus extra point is No Good, Wide Left, Center-J.Cardona, Holder-B.Baringer.",
+        "altPlayTexts": [
+          "Xavier Smith 5 Yd Rush (Brandon McManus PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -3213,5 +3238,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-20T22:32:02.286Z"
+  "updatedAt": "2026-12-20T23:25:53.316Z"
 }
