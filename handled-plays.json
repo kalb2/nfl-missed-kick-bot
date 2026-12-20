@@ -3167,6 +3167,28 @@
           "Dak Prescott 1 Yd Rush (Brandon Aubrey PAT Failed)"
         ]
       }
+    },
+    "401873135:4018731352151": {
+      "playId": "4018731352151",
+      "eventId": "401873135",
+      "status": "posting",
+      "at": "2026-12-20T22:32:00.560Z",
+      "snapshot": {
+        "playId": "4018731352151",
+        "eventId": "401873135",
+        "kickType": "FG",
+        "result": "Blocked",
+        "kicker": "Chad Ryland",
+        "teamAbbr": "ARI",
+        "quarter": "Q2",
+        "clock": "0:04",
+        "awayAbbr": "NYJ",
+        "homeAbbr": "ARI",
+        "awayScore": 17,
+        "homeScore": 0,
+        "matchup": "NYJ @ ARI",
+        "playText": "C.Ryland 22 yard field goal is BLOCKED (K.Enagbare), Center-C.Kreiter, Holder-B.Gillikin."
+      }
     }
   },
   "pending": {},
@@ -3190,5 +3212,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-20T22:13:59.738Z"
+  "updatedAt": "2026-12-20T22:32:00.561Z"
 }
