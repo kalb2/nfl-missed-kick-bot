@@ -3095,6 +3095,28 @@
         "matchup": "NO @ TB",
         "playText": "C.Smyth 38 yard field goal is No Good, Wide Right, Center-Z.Wood, Holder-R.Wright."
       }
+    },
+    "401873130:4018731302043": {
+      "playId": "4018731302043",
+      "eventId": "401873130",
+      "status": "posting",
+      "at": "2026-12-20T19:31:59.502Z",
+      "snapshot": {
+        "playId": "4018731302043",
+        "eventId": "401873130",
+        "kickType": "FG",
+        "result": "Blocked",
+        "kicker": "Ben Sauls",
+        "teamAbbr": "NYG",
+        "quarter": "Q2",
+        "clock": "0:07",
+        "awayAbbr": "CLE",
+        "homeAbbr": "NYG",
+        "awayScore": 10,
+        "homeScore": 0,
+        "matchup": "CLE @ NYG",
+        "playText": "B.Sauls 40 yard field goal is BLOCKED (S.Williams), Center-B.Mann, Holder-J.Stout, recovered by NYG-M.Mbow at CLV 27."
+      }
     }
   },
   "pending": {},
@@ -3118,5 +3140,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-20T19:02:15.615Z"
+  "updatedAt": "2026-12-20T19:31:59.502Z"
 }
