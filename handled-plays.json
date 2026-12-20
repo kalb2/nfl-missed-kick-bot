@@ -3118,6 +3118,28 @@
         "matchup": "CLE @ NYG",
         "playText": "B.Sauls 40 yard field goal is BLOCKED (S.Williams), Center-B.Mann, Holder-J.Stout, recovered by NYG-M.Mbow at CLV 27."
       }
+    },
+    "401873134:4018731343833": {
+      "playId": "4018731343833",
+      "eventId": "401873134",
+      "status": "posting",
+      "at": "2026-12-20T20:55:55.592Z",
+      "snapshot": {
+        "playId": "4018731343833",
+        "eventId": "401873134",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Charlie Smyth",
+        "teamAbbr": "NO",
+        "quarter": "Q4",
+        "clock": "8:52",
+        "awayAbbr": "NO",
+        "homeAbbr": "TB",
+        "awayScore": 25,
+        "homeScore": 20,
+        "matchup": "NO @ TB",
+        "playText": "C.Smyth 51 yard field goal is No Good, Wide Right, Center-Z.Wood, Holder-R.Wright."
+      }
     }
   },
   "pending": {},
@@ -3141,5 +3163,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-20T19:32:01.133Z"
+  "updatedAt": "2026-12-20T20:55:55.593Z"
 }
