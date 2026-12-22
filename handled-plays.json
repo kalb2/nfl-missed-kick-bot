@@ -3216,6 +3216,28 @@
           "Xavier Smith 5 Yd Rush (Brandon McManus PAT Failed)"
         ]
       }
+    },
+    "401873139:4018731394514": {
+      "playId": "4018731394514",
+      "eventId": "401873139",
+      "status": "posting",
+      "at": "2026-12-22T04:30:23.207Z",
+      "snapshot": {
+        "playId": "4018731394514",
+        "eventId": "401873139",
+        "kickType": "FG",
+        "result": "Short",
+        "kicker": "Justin Tucker",
+        "teamAbbr": "KC",
+        "quarter": "Q4",
+        "clock": "0:00",
+        "awayAbbr": "NE",
+        "homeAbbr": "KC",
+        "awayScore": 23,
+        "homeScore": 20,
+        "matchup": "NE @ KC",
+        "playText": " J.Tucker 68 yard field goal is No Good, Short, Center-J.Winchester, Holder-M.Araiza."
+      }
     }
   },
   "pending": {},
@@ -3239,5 +3261,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-20T23:25:54.690Z"
+  "updatedAt": "2026-12-22T04:30:23.207Z"
 }
