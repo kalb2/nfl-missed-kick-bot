@@ -3262,6 +3262,28 @@
         "matchup": "HOU @ PHI",
         "playText": "K.Fairbairn 50 yard field goal is No Good, Hit Right Upright, Center-A.Brinkman, Holder-K.Kroeger."
       }
+    },
+    "401873140:4018731403184": {
+      "playId": "4018731403184",
+      "eventId": "401873140",
+      "status": "posting",
+      "at": "2026-12-25T03:35:55.863Z",
+      "snapshot": {
+        "playId": "4018731403184",
+        "eventId": "401873140",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Ka'imi Fairbairn",
+        "teamAbbr": "HOU",
+        "quarter": "Q4",
+        "clock": "14:17",
+        "awayAbbr": "HOU",
+        "homeAbbr": "PHI",
+        "awayScore": 10,
+        "homeScore": 10,
+        "matchup": "HOU @ PHI",
+        "playText": " K.Fairbairn 54 yard field goal is No Good, Wide Right, Center-A.Brinkman, Holder-K.Kroeger."
+      }
     }
   },
   "pending": {},
@@ -3285,5 +3307,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-25T02:17:56.150Z"
+  "updatedAt": "2026-12-25T03:35:55.863Z"
 }
