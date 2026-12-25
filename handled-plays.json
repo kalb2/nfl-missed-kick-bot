@@ -3239,6 +3239,28 @@
         "matchup": "NE @ KC",
         "playText": " J.Tucker 68 yard field goal is No Good, Short, Center-J.Winchester, Holder-M.Araiza."
       }
+    },
+    "401873140:4018731401524": {
+      "playId": "4018731401524",
+      "eventId": "401873140",
+      "status": "posting",
+      "at": "2026-12-25T02:17:54.627Z",
+      "snapshot": {
+        "playId": "4018731401524",
+        "eventId": "401873140",
+        "kickType": "FG",
+        "result": "Hit Right Upright",
+        "kicker": "Ka'imi Fairbairn",
+        "teamAbbr": "HOU",
+        "quarter": "Q2",
+        "clock": "4:55",
+        "awayAbbr": "HOU",
+        "homeAbbr": "PHI",
+        "awayScore": 7,
+        "homeScore": 7,
+        "matchup": "HOU @ PHI",
+        "playText": "K.Fairbairn 50 yard field goal is No Good, Hit Right Upright, Center-A.Brinkman, Holder-K.Kroeger."
+      }
     }
   },
   "pending": {},
@@ -3262,5 +3284,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-22T04:30:25.054Z"
+  "updatedAt": "2026-12-25T02:17:54.627Z"
 }
