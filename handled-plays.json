@@ -3285,6 +3285,28 @@
         "matchup": "HOU @ PHI",
         "playText": " K.Fairbairn 54 yard field goal is No Good, Wide Right, Center-A.Brinkman, Holder-K.Kroeger."
       }
+    },
+    "401873142:4018731423223": {
+      "playId": "4018731423223",
+      "eventId": "401873142",
+      "status": "posting",
+      "at": "2026-12-25T23:55:59.189Z",
+      "snapshot": {
+        "playId": "4018731423223",
+        "eventId": "401873142",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Tyler Bass",
+        "teamAbbr": "BUF",
+        "quarter": "Q4",
+        "clock": "13:02",
+        "awayAbbr": "BUF",
+        "homeAbbr": "DEN",
+        "awayScore": 10,
+        "homeScore": 9,
+        "matchup": "BUF @ DEN",
+        "playText": " T.Bass 39 yard field goal is No Good, Wide Right, Center-R.Ferguson, Holder-T.Doman."
+      }
     }
   },
   "pending": {},
@@ -3308,5 +3330,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-25T03:35:57.343Z"
+  "updatedAt": "2026-12-25T23:55:59.189Z"
 }
