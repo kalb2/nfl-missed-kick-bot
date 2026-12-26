@@ -3308,6 +3308,31 @@
         "matchup": "BUF @ DEN",
         "playText": " T.Bass 39 yard field goal is No Good, Wide Right, Center-R.Ferguson, Holder-T.Doman."
       }
+    },
+    "401873145:401873145575": {
+      "playId": "401873145575",
+      "eventId": "401873145",
+      "status": "posting",
+      "at": "2026-12-26T21:55:59.151Z",
+      "snapshot": {
+        "playId": "401873145575",
+        "eventId": "401873145",
+        "kickType": "PAT",
+        "result": "Wide Right",
+        "kicker": "Spencer Shrader",
+        "teamAbbr": "IND",
+        "quarter": "Q1",
+        "clock": "4:09",
+        "awayAbbr": "CIN",
+        "homeAbbr": "IND",
+        "awayScore": 7,
+        "homeScore": 6,
+        "matchup": "CIN @ IND",
+        "playText": "J.Taylor left guard for 8 yards, TOUCHDOWN. The Replay Official reviewed the runner broke the plane ruling, and the play was Upheld. The ruling on the field stands. S.Shrader extra point is No Good, Wide Right, Center-L.Rhodes, Holder-R.Sanchez.",
+        "altPlayTexts": [
+          "Jonathan Taylor 8 Yd Rush (Spencer Shrader PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -3331,5 +3356,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-25T23:56:00.648Z"
+  "updatedAt": "2026-12-26T21:55:59.151Z"
 }
