@@ -3380,6 +3380,28 @@
         "matchup": "CAR @ PIT",
         "playText": " C.Boswell 28 yard field goal is No Good, Wide Left, Center-C.Kuntz, Holder-C.Johnston."
       }
+    },
+    "401873150:4018731502534": {
+      "playId": "4018731502534",
+      "eventId": "401873150",
+      "status": "posting",
+      "at": "2026-12-27T19:55:54.803Z",
+      "snapshot": {
+        "playId": "4018731502534",
+        "eventId": "401873150",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Cameron Dicker",
+        "teamAbbr": "LAC",
+        "quarter": "Q3",
+        "clock": "9:24",
+        "awayAbbr": "LAC",
+        "homeAbbr": "MIA",
+        "awayScore": 12,
+        "homeScore": 7,
+        "matchup": "LAC @ MIA",
+        "playText": " C.Dicker 54 yard field goal is No Good, Wide Right, Center-J.Harris, Holder-J.Scott."
+      }
     }
   },
   "pending": {},
@@ -3403,5 +3425,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-27T19:26:00.235Z"
+  "updatedAt": "2026-12-27T19:55:54.804Z"
 }
