@@ -3357,6 +3357,28 @@
         "matchup": "WSH @ MIN",
         "playText": "R.Patterson 43 yard field goal is BLOCKED (C.Banks), Center-T.Ott, Holder-T.Way."
       }
+    },
+    "401873144:4018731442012": {
+      "playId": "4018731442012",
+      "eventId": "401873144",
+      "status": "posting",
+      "at": "2026-12-27T19:25:58.495Z",
+      "snapshot": {
+        "playId": "4018731442012",
+        "eventId": "401873144",
+        "kickType": "FG",
+        "result": "Wide Left",
+        "kicker": "Chris Boswell",
+        "teamAbbr": "PIT",
+        "quarter": "Q2",
+        "clock": "0:39",
+        "awayAbbr": "CAR",
+        "homeAbbr": "PIT",
+        "awayScore": 7,
+        "homeScore": 0,
+        "matchup": "CAR @ PIT",
+        "playText": " C.Boswell 28 yard field goal is No Good, Wide Left, Center-C.Kuntz, Holder-C.Johnston."
+      }
     }
   },
   "pending": {},
@@ -3380,5 +3402,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-27T01:49:57.623Z"
+  "updatedAt": "2026-12-27T19:25:58.495Z"
 }
