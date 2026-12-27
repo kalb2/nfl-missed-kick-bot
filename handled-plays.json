@@ -3334,6 +3334,28 @@
           "Jonathan Taylor 8 Yd Rush (Spencer Shrader PAT Failed)"
         ]
       }
+    },
+    "401873147:401873147989": {
+      "playId": "401873147989",
+      "eventId": "401873147",
+      "status": "posting",
+      "at": "2026-12-27T01:49:55.927Z",
+      "snapshot": {
+        "playId": "401873147989",
+        "eventId": "401873147",
+        "kickType": "FG",
+        "result": "Blocked",
+        "kicker": "Riley Patterson",
+        "teamAbbr": "WSH",
+        "quarter": "Q2",
+        "clock": "13:08",
+        "awayAbbr": "WSH",
+        "homeAbbr": "MIN",
+        "awayScore": 0,
+        "homeScore": 7,
+        "matchup": "WSH @ MIN",
+        "playText": "R.Patterson 43 yard field goal is BLOCKED (C.Banks), Center-T.Ott, Holder-T.Way."
+      }
     }
   },
   "pending": {},
@@ -3357,5 +3379,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-26T21:56:00.930Z"
+  "updatedAt": "2026-12-27T01:49:55.927Z"
 }
