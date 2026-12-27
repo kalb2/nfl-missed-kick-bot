@@ -3403,6 +3403,31 @@
         "matchup": "LAC @ MIA",
         "playText": " C.Dicker 54 yard field goal is No Good, Wide Right, Center-J.Harris, Holder-J.Scott."
       }
+    },
+    "401873144:4018731443783": {
+      "playId": "4018731443783",
+      "eventId": "401873144",
+      "status": "posting",
+      "at": "2026-12-27T20:44:05.522Z",
+      "snapshot": {
+        "playId": "4018731443783",
+        "eventId": "401873144",
+        "kickType": "PAT",
+        "result": "Wide Left",
+        "kicker": "Ryan Fitzgerald",
+        "teamAbbr": "CAR",
+        "quarter": "Q4",
+        "clock": "8:19",
+        "awayAbbr": "CAR",
+        "homeAbbr": "PIT",
+        "awayScore": 16,
+        "homeScore": 0,
+        "matchup": "CAR @ PIT",
+        "playText": "(Shotgun) B.Young pass short left to J.Coker for 4 yards, TOUCHDOWN. R.Fitzgerald extra point is No Good, Wide Left, Center-J.Jansen, Holder-S.Martin.",
+        "altPlayTexts": [
+          "Jalen Coker 4 Yd pass from Bryce Young (Ryan Fitzgerald PAT Failed)"
+        ]
+      }
     }
   },
   "pending": {},
@@ -3426,5 +3451,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-27T19:55:56.384Z"
+  "updatedAt": "2026-12-27T20:44:05.522Z"
 }
