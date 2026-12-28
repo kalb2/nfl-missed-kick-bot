@@ -3475,6 +3475,28 @@
         "matchup": "TEN @ LV",
         "playText": "M.Gay 41 yard field goal is No Good, Hit Left Upright, Center-A.Ward, Holder-A.Cole."
       }
+    },
+    "401873153:4018731533675": {
+      "playId": "4018731533675",
+      "eventId": "401873153",
+      "status": "posting",
+      "at": "2026-12-28T00:08:12.054Z",
+      "snapshot": {
+        "playId": "4018731533675",
+        "eventId": "401873153",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Justin Tucker",
+        "teamAbbr": "KC",
+        "quarter": "Q4",
+        "clock": "3:32",
+        "awayAbbr": "SF",
+        "homeAbbr": "KC",
+        "awayScore": 9,
+        "homeScore": 20,
+        "matchup": "SF @ KC",
+        "playText": "J.Tucker 33 yard field goal is No Good, Wide Right, Center-J.Winchester, Holder-M.Araiza."
+      }
     }
   },
   "pending": {},
@@ -3498,5 +3520,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-27T21:14:01.712Z"
+  "updatedAt": "2026-12-28T00:08:12.054Z"
 }
