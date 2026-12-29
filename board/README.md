@@ -32,6 +32,17 @@ Or `npm run board`. Output lands in `board/out/`:
 
 `SHOW_PCT=0` is the shorter 2160×3360 layout. `SKIP_RESCAN=1` reuses an existing report. `PCT_STATS=path.json` skips the stats fetch. `RESCAN_MAX_WEEK=8` stops the scan at that week (blank uses the Tuesday auto week: days since 2026-09-08, divided by 7).
 
+## Identifying the kicker
+
+The live bot and the season board read the kicker from the play text first, including fair-catch free kicks and alternate ESPN copies of the same play.
+If the play does not name the kicker, they use the kicking team's single kicker from the box score.
+If the box score lists none, they use the only kicker for that team shown elsewhere in that game.
+Before recording an unknown kicker, they also check whether ESPN's detailed record for that exact play names its kicker.
+If several kickers could have taken the kick, or the team is unclear, they record **Unknown kicker**.
+Unresolved misses raise a deduplicated GitHub issue labelled **bot-alert** and are never tweeted under a guessed name.
+For a PAT after a return touchdown, the kicking team is the team that scored.
+Local board scans only write files by default; set BOARD_ALERT_UNKNOWN_KICKERS=1 to open the same alerts using the existing GitHub CLI login.
+
 ## Tests
 
 ```bash
@@ -43,14 +54,3 @@ Fixtures in `fixtures/` are the 2026-11-03 scan (`rescan-report.json`, `rescan-a
 ## GitHub Actions
 
 **Actions → Season miss leaders board → Run workflow.** `workflow_dispatch` only. The job uploads the PNG, the JSON summary, and the suggested post as the `season-miss-leaders` artifact. It does not tweet and it does not wake `poll.yml`.
-
-## Identifying the kicker
-
-The live bot and the season board read the kicker from the play text first, including fair-catch free kicks and alternate ESPN copies of the same play.
-If the play does not name the kicker, they use the kicking team's single kicker from the box score.
-If the box score lists none, they use the only kicker for that team shown elsewhere in that game.
-Before recording an unknown kicker, they also check whether ESPN's detailed record for that exact play names its kicker.
-If several kickers could have taken the kick, or the team is unclear, they record **Unknown kicker**.
-Unresolved misses raise a deduplicated GitHub issue labelled **bot-alert** and are never tweeted under a guessed name.
-For a PAT after a return touchdown, the kicking team is the team that scored.
-Local board scans only write files by default; set BOARD_ALERT_UNKNOWN_KICKERS=1 to open the same alerts using the existing GitHub CLI login.
