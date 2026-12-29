@@ -3521,6 +3521,28 @@
         "matchup": "NYG @ DET",
         "playText": "J.Bates 48 yard field goal is No Good, Wide Right, Center-H.Hatten, Holder-J.Fox."
       }
+    },
+    "401873155:401873155730": {
+      "playId": "401873155730",
+      "eventId": "401873155",
+      "status": "posting",
+      "at": "2026-12-29T01:42:20.588Z",
+      "snapshot": {
+        "playId": "401873155730",
+        "eventId": "401873155",
+        "kickType": "FG",
+        "result": "Hit Right Upright",
+        "kicker": "Ben Sauls",
+        "teamAbbr": "NYG",
+        "quarter": "Q1",
+        "clock": "1:25",
+        "awayAbbr": "NYG",
+        "homeAbbr": "DET",
+        "awayScore": 0,
+        "homeScore": 0,
+        "matchup": "NYG @ DET",
+        "playText": "B.Sauls 49 yard field goal is No Good, Hit Right Upright, Center-B.Mann, Holder-J.Stout."
+      }
     }
   },
   "pending": {},
@@ -3544,5 +3566,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-29T01:36:20.092Z"
+  "updatedAt": "2026-12-29T01:42:20.589Z"
 }
