@@ -42,14 +42,20 @@ describe("CIN @ MIA 2026-10-11 missed PAT (Riley Patterson)", () => {
     expect(miss.clock).toBe("0:45");
   });
 
-  it("stays Unknown kicker when no ESPN text names the kicker (no box-score guess)", () => {
+  it("uses the team's single box-score kicker when no ESPN text names the kicker", () => {
     const stripped = JSON.parse(JSON.stringify(summary)) as GameSummary & {
       scoringPlays?: unknown[];
     };
     delete stripped.scoringPlays;
     const [miss] = detectMissedKicks(stripped, game);
-    expect(miss.kicker).toBe("Unknown kicker");
-    expect(miss.athleteId).toBeUndefined();
+    expect(miss.kicker).toBe("Riley Patterson");
+    expect(miss.athleteId).toBe("4243371");
+    expect(miss.teamAbbr).toBe("MIA");
+
+    delete stripped.boxscore;
+    const [unknown] = detectMissedKicks(stripped, game);
+    expect(unknown.kicker).toBe("Unknown kicker");
+    expect(unknown.athleteId).toBeUndefined();
   });
 
   it("does not treat a two-point try as a missed PAT", () => {

@@ -1,0 +1,53 @@
+{
+  "id": "4018731244436",
+  "text": "Donte Jackson 54 Yd Return of Blocked Field Goal (Two-Point Pass Conversion Failed)",
+  "type": {
+    "id": "38",
+    "text": "Blocked Field Goal Touchdown",
+    "abbreviation": "TD"
+  },
+  "participants": [
+    {
+      "type": "kicker",
+      "athlete": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4034949?lang=en&region=us"
+      }
+    },
+    {
+      "type": "scorer",
+      "athlete": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3843769?lang=en&region=us"
+      }
+    },
+    {
+      "type": "blocker",
+      "athlete": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/5082331?lang=en&region=us"
+      }
+    },
+    {
+      "type": "holder",
+      "athlete": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3125280?lang=en&region=us"
+      }
+    },
+    {
+      "type": "snapper",
+      "athlete": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/13729?lang=en&region=us"
+      }
+    },
+    {
+      "type": "patScorer",
+      "athlete": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4612826?lang=en&region=us"
+      }
+    },
+    {
+      "type": "patPasser",
+      "athlete": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4038941?lang=en&region=us"
+      }
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import {
 import { REGULAR_SEASON_TYPE, contextFromEvent, isWatchableGame, mapPool, type EspnClient } from "./espn.js";
 import { UNKNOWN_KICKER, type IssueRef, type MissNotifier, LogNotifier, LogStateAlerter } from "./notify.js";
 import { Overrides } from "./overrides.js";
+import { recoverCoreKickers } from "./attribution.js";
 import type { HandledEntry, SeenStore } from "./store.js";
 import { SeasonTallyIndex } from "./tallies.js";
 import type { TweetPoster } from "./twitter.js";
@@ -226,6 +227,7 @@ export async function pollOnce(deps: PollDeps, options: PollOptions): Promise<Po
     const ctx = buildGameContext(event.id, summary, game);
     const misses = detectMissedKicks(summary, ctx);
     await enrichKickerNames(deps.espn, misses);
+    await recoverCoreKickers(deps.espn, misses, summary);
     const plays = collectPlays(summary);
     if (missesNeedWinProbability(misses, plays)) {
       try {
@@ -349,7 +351,7 @@ export async function pollOnce(deps: PollDeps, options: PollOptions): Promise<Po
         missAlert(
           "needs_manual_post",
           miss,
-          `The bot detected a missed ${miss.kickType} in ${miss.matchup} (${miss.quarter} ${miss.clock}) but no ESPN text names the kicker, so it did not tweet it.`,
+          `The bot detected a missed ${miss.kickType} in ${miss.matchup} (${miss.quarter} ${miss.clock}) but could not uniquely identify the kicker from the play, the team's box score, or its other kicks in this game. The miss is recorded as Unknown kicker and was not tweeted.`,
         ),
         { miss },
       );
@@ -384,6 +386,44 @@ export async function pollOnce(deps: PollDeps, options: PollOptions): Promise<Po
       }
     }
     toPost.push({ miss, tweet: composeTweet(miss), issueRef, pendingIssue });
+  }
+
+  // Historical or already-handled plays can also be unknown. Alert once without tweeting.
+  for (const game of tallies.cachedGames()) {
+    for (const cached of game.misses) {
+      const current = overrides.apply({ ...cached });
+      if (current.kicker !== UNKNOWN_KICKER || !cached.unknownSnapshot) continue;
+      const playId = cached.playId;
+      const handled = deps.store.has(playId);
+      const watched = events.some((event) => String(event.id) === String(game.eventId));
+      // Watched, unhandled plays go through the normal confirmation and alert flow.
+      if (watched && !handled && !options.seedSeen) continue;
+      if (
+        deps.store.notifiedIssue(playId) !== undefined ||
+        deps.store.alertRecord("needs_manual_post", playId, game.eventId)
+      ) continue;
+      const miss = missFromEntry({
+        playId, eventId: game.eventId, status: "seeded", at: "",
+        snapshot: cached.unknownSnapshot,
+      });
+      const delivery = await alerts.send(
+        missAlert(
+          "needs_manual_post",
+          miss,
+          "The season scan recorded a missed " + miss.kickType + " in " + miss.matchup +
+          " (" + miss.quarter + " " + miss.clock +
+          ") as Unknown kicker because ESPN did not uniquely identify the kicker. The bot did not tweet this miss.",
+        ),
+        { miss },
+      );
+      if (delivery.via === "failed") continue;
+      deps.store.recordAlert("needs_manual_post", playId, game.eventId, {
+        at: new Date(now()).toISOString(),
+        via: delivery.via,
+        ...(delivery.issue ? { issue: delivery.issue.number } : {}),
+      });
+      if (delivery.issue) deps.store.setNotified(playId, delivery.issue.number);
+    }
   }
 
   let stateWriteError: string | undefined;

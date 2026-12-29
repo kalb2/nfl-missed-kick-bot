@@ -28,7 +28,13 @@ concurrency:
 jobs:
   board:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     timeout-minutes: 30
+    env:
+      BOARD_ALERT_UNKNOWN_KICKERS: '1'
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
 
@@ -62,3 +68,12 @@ jobs:
             board/out/season-miss-leaders.json
             board/out/season-miss-all.json
             board/out/suggested-post.txt
+
+      - name: Alert on unknown kickers
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f board/out/rescan-report.json ]; then
+            python3 board/alert_unknown.py board/out/rescan-report.json --create
+          fi

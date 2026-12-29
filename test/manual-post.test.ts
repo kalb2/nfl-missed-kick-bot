@@ -21,6 +21,7 @@ const PLAY = "4018729824202";
 function blank(): GameSummary {
   const s = JSON.parse(JSON.stringify(full)) as GameSummary & { scoringPlays?: unknown };
   delete s.scoringPlays;
+  delete s.boxscore;
   return s;
 }
 

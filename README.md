@@ -441,3 +441,14 @@ The bot never guesses who kicked. If no ESPN text (drive play-by-play, scoring s
 - the miss is **not tweeted**; instead `poll.yml` (with `issues: write`) opens one `needs_manual_post` alert issue (labels `bot-alert` + `needs-manual-post`) titled `[bot-alert] Missed FG needs manual post: ... [play <id>]` with the alert fields above. Dedupe: per play + reason in the durable list, plus a title search on the label. Like tweets, the issue only opens after the same-run recheck.
 - the miss stays pending. If a later poll (game still in the watch window) finds the name **and the issue is still open**, the bot tweets, comments and closes the issue. If the issue is closed, the bot treats the play as handled and never tweets it.
 - after posting by hand, add the play to `config/manual-overrides.json` (`kicker`, `athleteId`, `teamAbbr`, `alreadyPosted: true`) so the season tally credits the right kicker and the play is never tweeted.
+
+## Identifying the kicker
+
+The live bot and the season board read the kicker from the play text first, including fair-catch free kicks and alternate ESPN copies of the same play.
+If the play does not name the kicker, they use the kicking team's single kicker from the box score.
+If the box score lists none, they use the only kicker for that team shown elsewhere in that game.
+Before recording an unknown kicker, they also check whether ESPN's detailed record for that exact play names its kicker.
+If several kickers could have taken the kick, or the team is unclear, they record **Unknown kicker**.
+Unresolved misses raise a deduplicated GitHub issue labelled **bot-alert** and are never tweeted under a guessed name.
+For a PAT after a return touchdown, the kicking team is the team that scored.
+Local board scans only write files by default; set BOARD_ALERT_UNKNOWN_KICKERS=1 to open the same alerts using the existing GitHub CLI login.

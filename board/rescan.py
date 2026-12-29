@@ -30,9 +30,12 @@ from lib.detect import (
     dumps_athlete,
     kicking_roster,
     nullified_reason,
+    full_name,
     resolve_kicker,
 )
 from lib.paths import DEFAULT_OUT, EXCLUDE_PATH
+from alert_unknown import GitHub, send_alerts
+from lib.attribution import UNKNOWN, blocked_return_td, expand, fallback, initial, kicking_team, team_athletes, text_kicker
 
 UA = "Mozilla/5.0 (compatible; NFLKickerMissesVerify/1.0)"
 SEASON = int(os.environ.get("RESCAN_SEASON", "2026"))
@@ -100,6 +103,63 @@ def team_from_play(play: dict, comps: list[dict]) -> dict | None:
     return None
 
 
+def recover_core_kicker(
+    event_id: str,
+    play_id: str,
+    kick_type: str,
+    play: dict,
+    roster: list[dict],
+    correct_team: str | None,
+    comps: list[dict],
+    payloads: list[dict],
+) -> tuple[str, str | None, str | None] | None:
+    """Preserve the Dec 22 lookup of the exact play's explicit ESPN kicker."""
+    if kick_type == "PAT" and blocked_return_td(play):
+        return None
+    url = (
+        "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/"
+        f"{event_id}/competitions/{event_id}/plays/{play_id}"
+    )
+    try:
+        core = fetch_json(url)
+        if core.get("id") is not None and str(core["id"]) != str(play_id):
+            return None
+        ids = {
+            athlete_id(p.get("athlete"))
+            for p in core.get("participants") or []
+            if (p.get("type") or "").lower() == "kicker" and athlete_id(p.get("athlete"))
+        }
+        if len(ids) != 1:
+            return None
+        aid = ids.pop()
+        for payload in payloads:
+            for group in (payload.get("boxscore") or {}).get("players") or []:
+                for stat in group.get("statistics") or []:
+                    for row in stat.get("athletes") or []:
+                        ath = row.get("athlete") or {}
+                        if athlete_id(ath) != aid:
+                            continue
+                        team = (group.get("team") or {}).get("abbreviation")
+                        if correct_team and team and team != correct_team:
+                            return None
+                        name = full_name(ath)
+                        if name:
+                            return name, aid, correct_team or team
+        for row in roster:
+            if athlete_id(row["athlete"]) == aid:
+                team = row.get("teamAbbr")
+                if correct_team and team and team != correct_team:
+                    return None
+        ath = fetch_json(
+            f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/{SEASON}/athletes/{aid}"
+        )
+        name = full_name(ath)
+        return (name, aid, correct_team) if name else None
+    except Exception as exc:  # noqa: BLE001 — unresolved plays are recorded and alerted
+        print(f"WARN core play kicker lookup failed for {play_id}: {exc}", flush=True)
+        return None
+
+
 def process_game(week: int, event: dict) -> dict:
     """Fetch both summary hosts and union misses. Returns misses, skipped, errors."""
     event_id = str(event["id"])
@@ -127,12 +187,33 @@ def process_game(week: int, event: dict) -> dict:
     comps = competitors(payloads[0], event)
     copies_by_id: dict[str, list[dict]] = {}
     scoring_ids: set[str] = set()
+    scoring_teams: dict[str, dict] = {}
     for payload in payloads:
         for scoring in payload.get("scoringPlays") or []:
             if isinstance(scoring, dict) and scoring.get("id") is not None:
                 scoring_ids.add(str(scoring["id"]))
+                if scoring.get("team"):
+                    scoring_teams[str(scoring["id"])] = scoring["team"]
         for play in collect_plays(payload):
             copies_by_id.setdefault(str(play.get("id")), []).append(play)
+
+    combined: dict[str, dict] = {}
+    for play_id, copies in copies_by_id.items():
+        base = next((copy for copy in copies if classify_miss(copy)[0]), copies[0])
+        merged = dict(base)
+        texts = list(base.get("_altTexts") or [])
+        for copy in copies:
+            for value in [copy.get("text"), copy.get("shortText"), *(copy.get("_altTexts") or [])]:
+                if value and value != base.get("text") and value not in texts:
+                    texts.append(value)
+            for key in ("teamParticipants", "start", "end", "participants", "pointAfterAttempt"):
+                if not merged.get(key) and copy.get(key):
+                    merged[key] = copy[key]
+        merged["_altTexts"] = texts
+        if play_id in scoring_teams:
+            merged["_scoringTeam"] = scoring_teams[play_id]
+        combined[play_id] = merged
+    all_plays = list(combined.values())
 
     misses: list[dict] = []
     skipped: list[dict] = []
@@ -161,9 +242,36 @@ def process_game(week: int, event: dict) -> dict:
         text = hit.get("text") or hit.get("shortText") or ""
         type_obj = hit.get("type") or {}
         paa = hit.get("pointAfterAttempt")
-        kicker, aid, roster_team = resolve_kicker(hit, kick_type, roster)
-        team = team_from_play(hit, comps)
-        play_team = abbr(team) if team else "UNK"
+        merged = combined[play_id]
+        kicker, aid, roster_team = resolve_kicker(merged, kick_type, roster)
+        correct_team = kicking_team(merged, kick_type, comps)
+        if kick_type == "FG" and blocked_return_td(merged):
+            # Ignore the returning team's PAT when identifying the original kicker.
+            named = next((n for t in [merged.get("text"), *(merged.get("_altTexts") or [])]
+                          if t and (n := text_kicker(t, "FG"))), None)
+            explicit = next((p for p in merged.get("participants") or []
+                             if (p.get("type") or "").lower() == "kicker"), None)
+            if not named and not explicit:
+                kicker, aid, roster_team = UNKNOWN, None, None
+        if kicker == UNKNOWN:
+            found, found_id, _ = fallback(merged, kick_type, payloads, all_plays, comps)
+            if found != UNKNOWN and (not aid or not found_id or aid == found_id):
+                kicker, aid = found, found_id or aid
+                roster_team = correct_team
+        if kicker == UNKNOWN:
+            recovered = recover_core_kicker(event_id, play_id, kick_type, merged, roster, correct_team, comps, payloads)
+            if recovered and (not aid or aid == recovered[1]):
+                kicker, aid, roster_team = recovered
+        if kicker not in (UNKNOWN,) and initial(kicker) and correct_team:
+            expanded, expanded_id = expand(kicker, team_athletes(payloads, comps, correct_team))
+            if expanded != UNKNOWN:
+                kicker = expanded
+                aid = aid or expanded_id
+        play_team = correct_team or "UNK"
+        if (kick_type == "FG" and blocked_return_td(merged)) or kicker == UNKNOWN:
+            result_team = play_team
+        else:
+            result_team = roster_team or play_team
         misses.append(
             {
                 "eventId": event_id,
@@ -176,7 +284,7 @@ def process_game(week: int, event: dict) -> dict:
                 "blocked": outcome == "blocked",
                 "kicker": kicker,
                 "athleteId": aid,
-                "teamAbbr": roster_team or play_team,
+                "teamAbbr": result_team,
                 "playText": text,
                 "typeId": str(type_obj.get("id") or "") or None,
                 "typeText": type_obj.get("text"),
@@ -317,6 +425,7 @@ def build_report(
         "excludedKickers": [kicker["kicker"] for kicker in ranked if kicker.get("excluded")],
         "tiebreak": "total desc → FG desc → name A–Z",
         "skippedErasedPlays": sorted(skipped, key=lambda row: (row["week"], row["playId"])),
+        "unknownKickers": [miss for miss in all_misses if miss.get("kicker") == UNKNOWN],
     }
 
 
@@ -374,6 +483,17 @@ def main() -> int:
             indent=2,
         )
     )
+    unknown = report["unknownKickers"]
+    for miss in unknown:
+        print(f"WARN UNKNOWN_KICKER play {miss['playId']} ({miss['shortName']}): {miss['playText']}", flush=True)
+    if unknown and os.environ.get("BOARD_ALERT_UNKNOWN_KICKERS") == "1":
+        repo = os.environ.get("GITHUB_REPOSITORY") or "kalb2/nfl-missed-kick-bot"
+        try:
+            send_alerts(unknown, GitHub(repo, os.environ.get("GITHUB_TOKEN") or None))
+        except Exception as exc:  # noqa: BLE001
+            print(f"ERROR unknown-kicker alerts failed: {exc}", file=sys.stderr, flush=True)
+            if os.environ.get("GITHUB_ACTIONS") != "true":
+                return 1
     return 0
 
 
