@@ -11,7 +11,7 @@ import json
 import re
 from typing import Any
 
-FG_KICKER_RE = re.compile(r"([A-Z]\.\s*[\w'’-]+)\s+(\d+)\s+yard field goal", re.U)
+FG_KICKER_RE = re.compile(r"([A-Z]\.\s*[\w'’-]+)\s+(\d+)\s+yard (?:fair[- ]catch (?:free[- ]kick )?)?field goal", re.U)
 PAT_KICKER_RE = re.compile(r"([A-Z]\.\s*[\w'’-]+)\s+extra point", re.I | re.U)
 # Scoring-summary wording "(Riley Patterson PAT failed)" / "(Riley Patterson Kick)".
 # The drive PBP copy of the same play can be "(  PAT failed)" with no name.
@@ -94,6 +94,10 @@ def collect_plays(root: Any) -> list[dict]:
 
 
 def is_blocked_fg(text: str, type_id: str, type_text: str) -> bool:
+    if type_id == "38" or re.search(r"blocked (?:field goal|fg) touchdown", type_text, re.I):
+        return True
+    if re.search(r"(?:return of (?:a )?blocked (?:field goal|fg)|blocked (?:field goal|fg) return)", text, re.I):
+        return True
     if type_id == FG_BLOCKED_TYPE or type_text == "Blocked Field Goal":
         return True
     if re.search(r"field goal is BLOCKED", text, re.I):
@@ -233,15 +237,18 @@ def athlete_id(athlete: dict | None) -> str | None:
 
 
 def parse_kicker_text(text: str, kick_type: str) -> str:
+    blocked_return = bool(re.search(r"(?:blocked (?:field goal|fg)|field goal is blocked)", text, re.I))
     if kick_type == "FG":
         match = FG_KICKER_RE.search(text)
         if match:
             return match.group(1)
+        if blocked_return:
+            return "Unknown kicker"
     matches = list(PAT_KICKER_RE.finditer(text))
     if matches:
         return matches[-1].group(1)
     match = FG_KICKER_RE.search(text)
-    if match:
+    if match and not (kick_type == "PAT" and blocked_return):
         return match.group(1)
     match = PAT_FULLNAME_RE.search(text)
     if match and not re.search(r"two[- ]point", match.group(0), re.I):
@@ -296,10 +303,24 @@ def resolve_kicker(play: dict, kick_type: str, roster: list[dict]) -> tuple[str,
         if (participant.get("type") or "").lower() == "kicker":
             play_athlete = participant.get("athlete")
             break
-    if not play_athlete and play.get("athletesInvolved"):
-        play_athlete = (play["athletesInvolved"] or [None])[0]
-    if not play_athlete:
-        play_athlete = play.get("athlete")
+    play_type = play.get("type") or {}
+    blocked_return = str(play_type.get("id") or "") == "38" or bool(
+        re.search(r"blocked (?:field goal|fg) touchdown", play_type.get("text") or "", re.I)
+    )
+    if blocked_return and kick_type == "PAT":
+        play_athlete = next(
+            (p.get("athlete") for p in play.get("participants") or [] if (p.get("type") or "").lower() == "patkicker"),
+            None,
+        )
+    unsafe_generic = parsed == "Unknown kicker" and (
+        (kick_type == "PAT" and (play.get("pointAfterAttempt") or re.search(r"touchdown", play_type.get("text") or "", re.I)))
+        or blocked_return
+    )
+    if not play_athlete and not unsafe_generic and not (blocked_return and kick_type == "PAT"):
+        if play.get("athletesInvolved"):
+            play_athlete = play["athletesInvolved"][0]
+        if not play_athlete:
+            play_athlete = play.get("athlete")
     aid = athlete_id(play_athlete)
     name = full_name(play_athlete)
     if name:

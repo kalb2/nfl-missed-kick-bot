@@ -1,0 +1,498 @@
+{
+  "_note": "Week 11 2026 MIN vs SF. Will Reichard missed a 71-yard fair catch free kick field goal.",
+  "_source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873077",
+  "header": {
+    "id": "401873077",
+    "competitions": [
+      {
+        "competitors": [
+          {
+            "id": "25",
+            "homeAway": "home",
+            "team": {
+              "id": "25",
+              "abbreviation": "SF",
+              "displayName": "San Francisco 49ers",
+              "name": "49ers"
+            }
+          },
+          {
+            "id": "16",
+            "homeAway": "away",
+            "team": {
+              "id": "16",
+              "abbreviation": "MIN",
+              "displayName": "Minnesota Vikings",
+              "name": "Vikings"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "drives": {
+    "previous": [
+      {
+        "plays": [
+          {
+            "id": "401873077208",
+            "type": {
+              "id": "67",
+              "text": "Passing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "(Shotgun) B.Purdy pass short middle to G.Kittle for 17 yards, TOUCHDOWN. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 0,
+            "homeScore": 7,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "11:16"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "offense"
+              },
+              {
+                "id": "16",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 17,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          },
+          {
+            "id": "401873077458",
+            "type": {
+              "id": "60",
+              "text": "Field Goal Missed",
+              "abbreviation": "FGM"
+            },
+            "text": " W.Reichard 55 yard field goal is No Good, Wide Left, Center-A.DePaola, Holder-B.Thorson.",
+            "awayScore": 0,
+            "homeScore": 7,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "7:38"
+            },
+            "scoringPlay": false,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "defense"
+              },
+              {
+                "id": "16",
+                "type": "offense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 55,
+            "start": {
+              "team": {
+                "id": "16"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            }
+          },
+          {
+            "id": "401873077850",
+            "type": {
+              "id": "68",
+              "text": "Rushing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "A.Jones left end for 11 yards, TOUCHDOWN. W.Reichard extra point is GOOD, Center-A.DePaola, Holder-B.Thorson.",
+            "awayScore": 7,
+            "homeScore": 7,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "1:13"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "16",
+                "type": "offense"
+              },
+              {
+                "id": "25",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 11,
+            "start": {
+              "team": {
+                "id": "16"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "16"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          },
+          {
+            "id": "4018730771033",
+            "type": {
+              "id": "67",
+              "text": "Passing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "(Shotgun) B.Purdy pass short middle to G.Kittle for 8 yards, TOUCHDOWN. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 7,
+            "homeScore": 14,
+            "period": {
+              "number": 2
+            },
+            "clock": {
+              "displayValue": "14:13"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "offense"
+              },
+              {
+                "id": "16",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 8,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          },
+          {
+            "id": "4018730771408",
+            "type": {
+              "id": "59",
+              "text": "Field Goal Good",
+              "abbreviation": "FG"
+            },
+            "text": " W.Reichard 48 yard field goal is GOOD, Center-A.DePaola, Holder-B.Thorson.",
+            "awayScore": 10,
+            "homeScore": 14,
+            "period": {
+              "number": 2
+            },
+            "clock": {
+              "displayValue": "6:48"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "16",
+                "type": "offense"
+              },
+              {
+                "id": "25",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 48,
+            "start": {
+              "team": {
+                "id": "16"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "16"
+              }
+            }
+          },
+          {
+            "id": "4018730771660",
+            "type": {
+              "id": "67",
+              "text": "Passing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "(Shotgun) B.Purdy pass short right to M.Evans for 4 yards, TOUCHDOWN. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 10,
+            "homeScore": 21,
+            "period": {
+              "number": 2
+            },
+            "clock": {
+              "displayValue": "2:09"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "offense"
+              },
+              {
+                "id": "16",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 4,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          },
+          {
+            "id": "4018730771735",
+            "type": {
+              "id": "36",
+              "text": "Interception Return Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "(Shotgun) K.Cousins pass short middle intended for T.Felton INTERCEPTED by J.Brown at MIN 18. J.Brown for 18 yards, TOUCHDOWN. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 10,
+            "homeScore": 28,
+            "period": {
+              "number": 2
+            },
+            "clock": {
+              "displayValue": "1:59"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "defense"
+              },
+              {
+                "id": "16",
+                "type": "offense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 18,
+            "start": {
+              "team": {
+                "id": "16"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          },
+          {
+            "id": "4018730772139",
+            "type": {
+              "id": "60",
+              "text": "Field Goal Missed",
+              "abbreviation": "FGM"
+            },
+            "text": "W.Reichard 71 yard fair catch free kick field goal is No Good, Short, Holder-B.Thorson.",
+            "awayScore": 10,
+            "homeScore": 28,
+            "period": {
+              "number": 2
+            },
+            "clock": {
+              "displayValue": "0:03"
+            },
+            "scoringPlay": false,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "defense"
+              },
+              {
+                "id": "16",
+                "type": "offense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 71,
+            "start": {
+              "team": {
+                "id": "16"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            }
+          },
+          {
+            "id": "4018730773056",
+            "type": {
+              "id": "68",
+              "text": "Rushing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "C.McCaffrey right guard for 6 yards, TOUCHDOWN. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 10,
+            "homeScore": 35,
+            "period": {
+              "number": 4
+            },
+            "clock": {
+              "displayValue": "13:26"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "offense"
+              },
+              {
+                "id": "16",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 6,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scoringPlays": [],
+  "boxscore": {
+    "players": [
+      {
+        "team": {
+          "id": "16",
+          "abbreviation": "MIN"
+        },
+        "statistics": [
+          {
+            "name": "kicking",
+            "athletes": [
+              {
+                "athlete": {
+                  "id": "4567104",
+                  "displayName": "Will Reichard",
+                  "firstName": "Will",
+                  "lastName": "Reichard"
+                },
+                "stats": [
+                  "1/3",
+                  "33.3",
+                  "48",
+                  "1/1",
+                  "4"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "team": {
+          "id": "25",
+          "abbreviation": "SF"
+        },
+        "statistics": [
+          {
+            "name": "kicking",
+            "athletes": [
+              {
+                "athlete": {
+                  "id": "4034949",
+                  "displayName": "Eddy Pineiro",
+                  "firstName": "Eddy",
+                  "lastName": "Pineiro"
+                },
+                "stats": [
+                  "0/0",
+                  "0.0",
+                  "0",
+                  "5/5",
+                  "5"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

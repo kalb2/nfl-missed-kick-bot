@@ -501,6 +501,7 @@ describe("poll behavior on recorded plays (no X, no GitHub)", () => {
     const summary = clone(load("recorded/fg-short-fairbairn.json"));
     const play = drivePlay(summary);
     play.text = "58 yard field goal is No Good, Short, Center-A.Brinkman, Holder-K.Kroeger.";
+    delete summary.boxscore;
     const notifier = new RecordingNotifier();
     const alerts = new AlertRouter({ issues: notifier, stateIssues: new LogStateAlerter() });
     const { posted, poster } = recorder();

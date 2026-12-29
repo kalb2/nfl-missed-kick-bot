@@ -16,6 +16,8 @@ import {
   mapPool,
 } from "./espn.js";
 import type { EspnClient } from "./espn.js";
+import { recoverCoreKickers } from "./attribution.js";
+import { snapshotOf, type MissSnapshot } from "./alerts.js";
 import { UNKNOWN_KICKER } from "./notify.js";
 import { Overrides } from "./overrides.js";
 import type {
@@ -40,6 +42,8 @@ export interface CachedGameMiss {
   athleteId?: string;
   kicker: string;
   teamAbbr: string;
+  /** Details for alerting on an unresolved kicker outside the live watch window. */
+  unknownSnapshot?: MissSnapshot;
 }
 
 export interface CachedGameTallies {
@@ -51,7 +55,8 @@ export interface CachedGameTallies {
  * Bump to discard old caches. v2: penalty / No Play kicks are no longer misses,
  * so finished games cached under v1 (which are never refetched) must be rebuilt.
  */
-export const TALLY_CACHE_VERSION = 2;
+// v3: unnamed kickers use verified game fallbacks; returned blocked field goals count.
+export const TALLY_CACHE_VERSION = 3;
 
 export interface TallyStoreFile {
   version: typeof TALLY_CACHE_VERSION;
@@ -238,6 +243,7 @@ export class SeasonTallyIndex {
         const ctx = buildGameContext(event.id, summary, contextFromEvent(event));
         const misses = detectMissedKicks(summary, ctx);
         await enrichKickerNames(espn, misses);
+        await recoverCoreKickers(espn, misses, summary);
         for (const miss of misses) this.overrides.apply(miss);
         this.games.set(event.id, {
           status: event.status?.type?.state ?? ctx.statusState ?? "unknown",
@@ -247,6 +253,7 @@ export class SeasonTallyIndex {
             athleteId: miss.athleteId,
             kicker: miss.kicker,
             teamAbbr: miss.teamAbbr,
+            ...(miss.kicker === UNKNOWN_KICKER ? { unknownSnapshot: snapshotOf(miss) } : {}),
           })),
         });
         this.fetchedThisRefresh += 1;

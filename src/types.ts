@@ -20,6 +20,7 @@ export interface TeamParticipant {
 }
 
 export interface AthleteRef {
+  position?: { abbreviation?: string; name?: string };
   id?: string | number;
   $ref?: string;
   displayName?: string;
@@ -71,6 +72,9 @@ export interface Play {
   statYardage?: number;
   start?: { team?: { id?: string }; yardsToEndzone?: number };
   team?: { id?: string; abbreviation?: string };
+  end?: { team?: { id?: string; abbreviation?: string } };
+  /** Scoring team copied from ESPN scoringPlays[]. */
+  scoringTeam?: { id?: string; abbreviation?: string };
   /** Other texts ESPN gave for the same play id (e.g. scoringPlays[] wording). */
   altTexts?: string[];
   /** ESPN sets this on any play that carries a flag (accepted, declined or between downs). */

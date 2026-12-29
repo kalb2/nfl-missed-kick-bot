@@ -20,7 +20,7 @@ const PAT_BLOCKED_TYPE_ID = "43";
 
 /** ESPN PBP uses "W.Lutz" or "W. Lutz". Last name cannot include another "X." */
 const FG_KICKER_RE =
-  /([A-Z]\.\s*[\p{L}'’-]+)\s+(\d+)\s+yard field goal/u;
+  /([A-Z]\.\s*[\p{L}'’-]+)\s+(\d+)\s+yard (?:fair[- ]catch (?:free[- ]kick )?)?field goal/u;
 const PAT_KICKER_RE = /([A-Z]\.\s*[\p{L}'’-]+)\s+extra point/giu;
 /**
  * Scoring-summary wording: "(Riley Patterson PAT failed)", "(Riley Patterson Kick)".
@@ -57,6 +57,9 @@ export function collectPlays(root: unknown): Play[] {
       if (first && !first.pointAfterAttempt && play.pointAfterAttempt) {
         first.pointAfterAttempt = play.pointAfterAttempt;
       }
+      if (first && !first.teamParticipants?.length && play.teamParticipants?.length) {
+        first.teamParticipants = play.teamParticipants;
+      }
       return;
     }
     seen.add(id);
@@ -82,6 +85,14 @@ export function collectPlays(root: unknown): Play[] {
   };
 
   walk(root);
+  const summary = root as Partial<GameSummary> | null;
+  if (summary && typeof summary === "object" && Array.isArray(summary.scoringPlays)) {
+    for (const scoring of summary.scoringPlays) {
+      if (!scoring?.id || !scoring.team) continue;
+      const play = out.find((p) => String(p.id) === String(scoring.id));
+      if (play) play.scoringTeam = { id: scoring.team.id, abbreviation: scoring.team.abbreviation };
+    }
+  }
   return out;
 }
 
@@ -91,7 +102,24 @@ function looksLikePlay(obj: Record<string, unknown>): boolean {
   return Boolean(type?.text || obj.text || obj.pointAfterAttempt);
 }
 
+/** ESPN sometimes rewrites a blocked field goal returned for a touchdown as a scoring summary. */
+export function isBlockedFieldGoalReturnTouchdown(play: Play): boolean {
+  const typeId = String(play.type?.id ?? "");
+  const typeText = play.type?.text ?? "";
+  return typeId === "38" || /blocked (?:field goal|fg) touchdown/i.test(typeText);
+}
+
+function isBlockedFieldGoal(play: Play): boolean {
+  if (isBlockedFieldGoalReturnTouchdown(play)) return true;
+  const typeId = String(play.type?.id ?? "");
+  if (typeId === "18" || /blocked (?:field goal|fg)/i.test(play.type?.text ?? "")) return true;
+  return [play.text, play.shortText, ...(play.altTexts ?? [])].some((t) =>
+    Boolean(t && /(?:return of (?:a )?blocked (?:field goal|fg)|blocked (?:field goal|fg) return)/i.test(t)),
+  );
+}
+
 export function isFieldGoalMiss(play: Play): boolean {
+  if (isBlockedFieldGoal(play)) return true;
   const typeId = String(play.type?.id ?? "");
   const typeText = play.type?.text ?? "";
   if (typeId === FG_MISS_TYPE_ID || typeText === "Field Goal Missed") return true;
@@ -142,16 +170,19 @@ function lastCapture(text: string, re: RegExp): string | undefined {
 }
 
 export function parseKicker(text: string, kickType: KickType): string {
+  // A blocked field goal returned for a touchdown can involve two different kickers.
+  const blockedReturn = /(?:blocked (?:field goal|fg)|field goal is blocked)/i.test(text);
   if (kickType === "FG") {
     const m = text.match(FG_KICKER_RE);
     if (m) return m[1];
+    if (blockedReturn) return "Unknown kicker";
   }
   const pat = lastCapture(text, PAT_KICKER_RE);
   if (pat) return pat;
   const full = text.match(PAT_FULLNAME_RE);
   if (full && !TWO_POINT_RE.test(full[0])) return full[1].trim();
   const fg = text.match(FG_KICKER_RE);
-  if (fg) return fg[1];
+  if (fg && !(kickType === "PAT" && blockedReturn)) return fg[1];
   return "Unknown kicker";
 }
 
@@ -308,6 +339,15 @@ export function matchKickerAthlete(
   return undefined;
 }
 
+/** Only a participant ESPN explicitly marks as the kicker identifies an otherwise unnamed kick. */
+function explicitKickerParticipant(play: Play, kickType: KickType): AthleteRef | undefined {
+  if (kickType === "PAT" && isBlockedFieldGoalReturnTouchdown(play)) {
+    // ESPN's "kicker" participant on this play is the original field-goal kicker.
+    return play.participants?.find((p) => (p.type ?? "").toLowerCase() === "patkicker")?.athlete;
+  }
+  return play.participants?.find((p) => (p.type ?? "").toLowerCase() === "kicker")?.athlete;
+}
+
 export function resolveKickerName(
   play: Play,
   kickType: KickType,
@@ -318,11 +358,21 @@ export function resolveKickerName(
   );
   let parsed = "Unknown kicker";
   for (const t of texts) {
-    parsed = parseKicker(t, kickType);
+    parsed = isBlockedFieldGoal(play)
+      ? (directKickName(t, kickType) ?? "Unknown kicker")
+      : parseKicker(t, kickType);
     if (parsed !== "Unknown kicker") break;
   }
-  const playAthlete = kickerAthleteFromPlay(play);
-  const playId = athleteIdFromPlay(play) ?? athleteIdFromRef(playAthlete);
+  // Touchdown runners/returners are not kickers. Ignore generic athletes unless
+  // the text itself names the kicker or ESPN marks that participant as the kicker.
+  const unsafeGeneric = parsed === "Unknown kicker" &&
+    (kickType === "PAT" || isBlockedFieldGoalReturnTouchdown(play)) &&
+    (Boolean(play.pointAfterAttempt) || isBlockedFieldGoalReturnTouchdown(play) || /touchdown/i.test(play.type?.text ?? ""));
+  const restricted = unsafeGeneric || (kickType === "PAT" && isBlockedFieldGoalReturnTouchdown(play));
+  const playAthlete = restricted ? explicitKickerParticipant(play, kickType) : kickerAthleteFromPlay(play);
+  const playId = restricted
+    ? athleteIdFromRef(playAthlete)
+    : athleteIdFromPlay(play) ?? athleteIdFromRef(playAthlete);
   const fromPlay = fullNameFromAthlete(playAthlete);
   if (fromPlay) {
     return { kicker: fromPlay, ...(playId ? { athleteId: playId } : {}) };
@@ -374,7 +424,7 @@ export async function enrichKickerNames(
 
 export function parseDistance(play: Play, kickType: KickType): number | undefined {
   if (kickType !== "FG") return undefined;
-  const fromText = play.text?.match(/(\d+)\s+yard field goal/i);
+  const fromText = play.text?.match(/(\d+)\s+yard (?:fair[- ]catch (?:free[- ]kick )?)?field goal/i);
   if (fromText) return Number.parseInt(fromText[1], 10);
   const typeId = String(play.type?.id ?? "");
   if (typeId === FG_MISS_TYPE_ID && typeof play.statYardage === "number" && play.statYardage > 0) {
@@ -424,7 +474,7 @@ function competitorByAbbr(competitors: Competitor[], abbr?: string): Competitor 
 
 /** Interception, fumble, punt, and kickoff returns. ESPN still labels the snapping team "offense". */
 export function isReturnTouchdown(play: Play): boolean {
-  return /return\s+touchdown/i.test(play.type?.text ?? "");
+  return /return\s+touchdown/i.test(play.type?.text ?? "") || isBlockedFieldGoalReturnTouchdown(play);
 }
 
 export function teamFromPlay(play: Play, competitors: Competitor[]): Competitor | undefined {
@@ -518,6 +568,252 @@ export function athleteIdFromPlay(play: Play): string | undefined {
   return athleteIdFromRef(play.athlete);
 }
 
+interface ResolvedKicker {
+  kicker: string;
+  athleteId?: string;
+}
+
+function competitorForTeam(
+  competitors: Competitor[],
+  team?: { id?: string; abbreviation?: string },
+): Competitor | undefined {
+  if (!team) return undefined;
+  return (team.id !== undefined ? competitorById(competitors, String(team.id)) : undefined)
+    ?? competitorByAbbr(competitors, team.abbreviation);
+}
+
+function opponentOf(competitors: Competitor[], team?: Competitor): Competitor | undefined {
+  if (!team || competitors.length !== 2) return undefined;
+  const others = competitors.filter((c) => c !== team);
+  return others.length === 1 ? others[0] : undefined;
+}
+
+/** The team responsible for this particular kick; never infer it from the other team's kicker. */
+export function kickingTeamWithoutGuessing(
+  play: Play,
+  kickType: KickType,
+  competitors: Competitor[],
+): Competitor | undefined {
+  const offense =
+    competitorById(competitors, play.teamParticipants?.find((p) => p.type === "offense")?.id) ??
+    competitorById(competitors, play.start?.team?.id);
+  const defense = competitorById(
+    competitors,
+    play.teamParticipants?.find((p) => (p.type ?? "").toLowerCase() === "defense")?.id,
+  );
+  const scoring = competitorForTeam(competitors, play.scoringTeam);
+
+  if (kickType === "PAT" && isReturnTouchdown(play)) {
+    return scoring ?? defense ?? competitorForTeam(competitors, play.end?.team);
+  }
+  if (kickType === "FG" && isBlockedFieldGoalReturnTouchdown(play)) {
+    if (offense) return offense;
+    const returning = scoring ?? defense ?? competitorForTeam(competitors, play.team);
+    return opponentOf(competitors, returning);
+  }
+  return offense ?? competitorForTeam(competitors, play.team);
+}
+
+function sameTeam(rowTeam: { id?: string; abbreviation?: string } | undefined, team: Competitor): boolean {
+  if (!rowTeam) return false;
+  if (rowTeam.id !== undefined && (team.team?.id !== undefined || team.id !== undefined)) {
+    return String(rowTeam.id) === String(team.team?.id ?? team.id) || String(rowTeam.id) === String(team.id);
+  }
+  return Boolean(
+    rowTeam.abbreviation &&
+    team.team?.abbreviation &&
+    rowTeam.abbreviation.toUpperCase() === team.team.abbreviation.toUpperCase(),
+  );
+}
+
+function candidateFromAthlete(athlete?: AthleteRef): ResolvedKicker[] {
+  if (!athlete) return [];
+  const name = fullNameFromAthlete(athlete) ?? athlete.displayName?.trim() ?? athlete.fullName?.trim();
+  const id = athleteIdFromRef(athlete);
+  if (!name || name === "Unknown kicker") {
+    // Preserve an unreadable row so it cannot make an ambiguous list look unique.
+    return [{ kicker: "Unknown kicker", ...(id ? { athleteId: id } : {}) }];
+  }
+  return [{ kicker: name, ...(id ? { athleteId: id } : {}) }];
+}
+
+function compatibleKickers(a: ResolvedKicker, b: ResolvedKicker): boolean {
+  if (a.kicker === "Unknown kicker" || b.kicker === "Unknown kicker") {
+    return Boolean(a.athleteId && b.athleteId && a.athleteId === b.athleteId);
+  }
+  if (a.athleteId && b.athleteId) return a.athleteId === b.athleteId;
+  if (compactKickerName(a.kicker) === compactKickerName(b.kicker)) return true;
+  if (isInitialStyleName(a.kicker) || isInitialStyleName(b.kicker)) {
+    const ai = initialLastCompact(a.kicker);
+    return Boolean(ai && ai === initialLastCompact(b.kicker));
+  }
+  return false;
+}
+
+function uniqueKicker(candidates: ResolvedKicker[]): ResolvedKicker | undefined {
+  if (!candidates.length) return undefined;
+  for (let i = 0; i < candidates.length; i++) {
+    for (let j = i + 1; j < candidates.length; j++) {
+      if (!compatibleKickers(candidates[i], candidates[j])) return undefined;
+    }
+  }
+  // Prefer a full name over initials, and retain any known athlete id.
+  const best = candidates.find((c) => !isInitialStyleName(c.kicker) && c.kicker !== "Unknown kicker") ?? candidates[0];
+  if (best.kicker === "Unknown kicker") return undefined;
+  const id = candidates.find((c) => c.athleteId)?.athleteId;
+  return { kicker: best.kicker, ...(id ? { athleteId: id } : {}) };
+}
+
+function distinctKickerCount(candidates: ResolvedKicker[]): number {
+  if (!candidates.length) return 0;
+  return uniqueKicker(candidates) ? 1 : 2;
+}
+
+function directKickName(text: string, kind: KickType): string | undefined {
+  if (kind === "FG") return text.match(FG_KICKER_RE)?.[1];
+  const pat = lastCapture(text, PAT_KICKER_RE);
+  if (pat) return pat;
+  const full = text.match(PAT_FULLNAME_RE);
+  if (full && !TWO_POINT_RE.test(full[0])) return full[1].trim();
+  return undefined;
+}
+
+interface GameRoster {
+  team?: { id?: string; abbreviation?: string };
+  roster?: Array<{
+    athlete?: AthleteRef;
+    active?: boolean;
+    didNotPlay?: boolean;
+    position?: { abbreviation?: string; name?: string };
+    id?: string | number;
+    displayName?: string;
+    fullName?: string;
+    firstName?: string;
+    lastName?: string;
+  }>;
+}
+
+function teamGameAthletes(summary: GameSummary, team: Competitor): AthleteRef[] {
+  const out: AthleteRef[] = [];
+  for (const group of summary.boxscore?.players ?? []) {
+    if (!sameTeam(group.team, team)) continue;
+    for (const stat of group.statistics ?? []) {
+      for (const row of stat.athletes ?? []) if (row.athlete) out.push(row.athlete);
+    }
+  }
+  if (Array.isArray(summary.rosters)) {
+    for (const roster of summary.rosters as GameRoster[]) {
+      if (!sameTeam(roster.team, team)) continue;
+      for (const row of roster.roster ?? []) out.push(row.athlete ?? row);
+    }
+  }
+  return out;
+}
+
+function expandCandidate(name: string, athletes: AthleteRef[]): ResolvedKicker {
+  const matches = athletes.filter((a) => {
+    const full = fullNameFromAthlete(a);
+    if (!full) return false;
+    return compatibleKickers({ kicker: name }, { kicker: full });
+  });
+  const candidates = matches.flatMap(candidateFromAthlete);
+  if (candidates.length) {
+    const unique = uniqueKicker(candidates);
+    if (unique) return unique;
+    return { kicker: "Unknown kicker" };
+  }
+  return { kicker: name };
+}
+
+/** Kickers explicitly named on this team's field goals and extra points, or listed as its game roster kickers. */
+function gameKickersForTeam(summary: GameSummary, plays: Play[], game: GameContext, team: Competitor): ResolvedKicker[] {
+  const athletes = teamGameAthletes(summary, team);
+  const out: ResolvedKicker[] = [];
+
+  if (Array.isArray(summary.rosters)) {
+    for (const roster of summary.rosters as GameRoster[]) {
+      if (!sameTeam(roster.team, team)) continue;
+      for (const row of roster.roster ?? []) {
+        if (row.active === false || row.didNotPlay === true) continue;
+        const athlete = row.athlete ?? row;
+        const position = row.position ?? athlete.position;
+        if (position && (/^(?:PK|K)$/i.test(position.abbreviation ?? "") || /^(?:place)?kicker$/i.test(position.name ?? ""))) {
+          out.push(...candidateFromAthlete(athlete));
+        }
+      }
+    }
+  }
+
+  for (const other of plays) {
+    for (const kind of ["FG", "PAT"] as KickType[]) {
+      const otherTeam = kickingTeamWithoutGuessing(other, kind, game.competitors);
+      if (otherTeam !== team) continue;
+      const names: string[] = [];
+      for (const text of [other.text, other.shortText, ...(other.altTexts ?? [])]) {
+        if (!text) continue;
+        const name = directKickName(text, kind);
+        if (name) names.push(name);
+      }
+      for (const name of names) out.push(expandCandidate(name, athletes));
+      const otherType = other.type?.text ?? "";
+      const isPlaceKick = /field goal|extra point|touchdown|conversion|blocked fg/i.test(otherType);
+      const participants = isPlaceKick ? other.participants ?? [] : [];
+      for (const participant of participants) {
+        const role = (participant.type ?? "").toLowerCase();
+        if (role !== "kicker") continue;
+        // On a blocked field goal returned for a touchdown, ESPN's "kicker" is the original field-goal kicker.
+        const participantKind: KickType =
+          isExtraPointMiss(other) || other.pointAfterAttempt || /touchdown/i.test(other.type?.text ?? "")
+            ? (isBlockedFieldGoal(other) ? "FG" : "PAT")
+            : "FG";
+        if (participantKind !== kind || !participant.athlete) continue;
+        const id = athleteIdFromRef(participant.athlete);
+        const known = id ? athletes.find((a) => athleteIdFromRef(a) === id) : undefined;
+        out.push(...candidateFromAthlete(known ?? participant.athlete));
+      }
+    }
+  }
+  return out;
+}
+
+function boxKickersForTeam(summary: GameSummary, team: Competitor): ResolvedKicker[] {
+  const out: ResolvedKicker[] = [];
+  for (const group of summary.boxscore?.players ?? []) {
+    if (!sameTeam(group.team, team)) continue;
+    for (const stat of group.statistics ?? []) {
+      if ((stat.name ?? "").toLowerCase() !== "kicking") continue;
+      for (const row of stat.athletes ?? []) out.push(...candidateFromAthlete(row.athlete));
+    }
+  }
+  return out;
+}
+
+/**
+ * Fallback for a play that does not identify its kicker:
+ *   1. the team's game kicker in the box score, if unambiguous
+ *   2. the only kicker for that team elsewhere in this game
+ * Multiple or conflicting kickers stay unknown.
+ */
+export function fallbackKicker(
+  summary: GameSummary,
+  plays: Play[],
+  play: Play,
+  game: GameContext,
+  kickType: KickType,
+): { resolved?: ResolvedKicker; team?: Competitor } {
+  const team = kickingTeamWithoutGuessing(play, kickType, game.competitors);
+  if (!team) return {};
+  const box = boxKickersForTeam(summary, team);
+  const gameKickers = gameKickersForTeam(summary, plays, game, team);
+  if (box.length) {
+    if (distinctKickerCount(box) !== 1) return { team };
+    const resolved = uniqueKicker([...box, ...gameKickers]);
+    return { ...(resolved ? { resolved } : {}), team };
+  }
+  const resolved = uniqueKicker(gameKickers);
+  return { ...(resolved ? { resolved } : {}), team };
+}
+
 export function toMissedKick(
   play: Play,
   game: GameContext,
@@ -529,7 +825,18 @@ export function toMissedKick(
 
   const text = play.text || play.shortText || "";
   const resolved = resolveKickerName(play, kickType, roster);
-  const team = teamForKick(play, kickType, game.competitors, resolved, kickingRoster);
+  let team = teamForKick(play, kickType, game.competitors, resolved, kickingRoster);
+  if (kickType === "FG" && isBlockedFieldGoalReturnTouchdown(play)) {
+    team = kickingTeamWithoutGuessing(play, kickType, game.competitors);
+  } else if (kickType === "PAT" && isReturnTouchdown(play)) {
+    // If the PAT itself names its kicker, keep that kicker's team. Otherwise use the scoring team.
+    const knownKicker = resolved.kicker !== "Unknown kicker" && matchKickerAthlete(
+      resolved.kicker, resolved.athleteId, kickingRoster.map((row) => row.athlete),
+    );
+    if (!knownKicker) {
+      team = kickingTeamWithoutGuessing(play, kickType, game.competitors) ?? team;
+    }
+  }
   const home = game.competitors.find((c) => c.homeAway === "home");
   const away = game.competitors.find((c) => c.homeAway === "away");
 
@@ -671,6 +978,41 @@ export function detectMissedKicks(summary: GameSummary, game: GameContext): Miss
     if (reason) {
       console.log("skip play %s (%s): %s", miss.playId, game.shortName, reason);
       continue;
+    }
+    if (miss.kicker === "Unknown kicker") {
+      // An unnamed generic athlete on a touchdown may be the runner or returner.
+      delete miss.athleteId;
+      const explicit = explicitKickerParticipant(play, miss.kickType);
+      const explicitId = athleteIdFromRef(explicit);
+      if (explicitId) {
+        miss.athleteId = explicitId;
+      }
+      const fallback = fallbackKicker(summary, plays, play, game, miss.kickType);
+      if (fallback.team) {
+        miss.teamAbbr = competitorAbbr(fallback.team);
+        miss.teamName = competitorName(fallback.team);
+      } else if (
+        (miss.kickType === "PAT" && isReturnTouchdown(play)) ||
+        (miss.kickType === "FG" && isBlockedFieldGoalReturnTouchdown(play))
+      ) {
+        miss.teamAbbr = "UNK";
+        miss.teamName = "Unknown team";
+      }
+      if (explicitId && fallback.resolved?.athleteId && fallback.resolved.athleteId !== explicitId) {
+        // The play explicitly identifies a different athlete; let profile enrichment resolve that id.
+      } else if (fallback.resolved) {
+        miss.kicker = fallback.resolved.kicker;
+        if (fallback.resolved.athleteId) miss.athleteId = fallback.resolved.athleteId;
+        else if (!explicitId) delete miss.athleteId;
+      }
+    } else if (!miss.athleteId && isInitialStyleName(miss.kicker)) {
+      // Text named a kicker using initials. Expand only that same name using this game's data.
+      const team = competitorByAbbr(game.competitors, miss.teamAbbr);
+      if (team) {
+        const expanded = expandCandidate(miss.kicker, teamGameAthletes(summary, team));
+        if (expanded.kicker !== "Unknown kicker") miss.kicker = expanded.kicker;
+        if (expanded.athleteId) miss.athleteId = expanded.athleteId;
+      }
     }
     if (canAttributeWinProbability(play, miss.kickType)) {
       attachWinProbability(miss, points);

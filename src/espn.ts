@@ -110,6 +110,17 @@ export class EspnClient {
     throw lastErr instanceof Error ? lastErr : new Error(`No ESPN play feed for event ${eventId}`);
   }
 
+  /** Exact-play details; used only when the summary leaves a kicker unknown. */
+  async getCorePlay(eventId: string, playId: string): Promise<Play | undefined> {
+    const event = encodeURIComponent(eventId);
+    const play = encodeURIComponent(playId);
+    const raw = await this.getJson(
+      "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/" +
+      event + "/competitions/" + event + "/plays/" + play,
+    );
+    return raw && typeof raw === "object" ? raw as Play : undefined;
+  }
+
   async getAthlete(athleteId: string): Promise<AthleteRef | undefined> {
     const id = String(athleteId);
     const cached = this.athleteCache.get(id);

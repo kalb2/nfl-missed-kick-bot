@@ -57,6 +57,10 @@ else
   fi
 fi
 
+if [[ "${SKIP_RESCAN:-0}" == "1" && "${BOARD_ALERT_UNKNOWN_KICKERS:-0}" == "1" ]]; then
+  python3 "$ROOT/alert_unknown.py" "$REPORT_JSON" --create
+fi
+
 if [[ "$SHOW_PCT" == "1" ]]; then
   if [[ -n "$PCT_STATS" ]]; then
     echo "PCT_STATS set: using fixed stats file $PCT_STATS (no ESPN stats fetch)"

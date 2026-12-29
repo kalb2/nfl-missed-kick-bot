@@ -1,0 +1,521 @@
+{
+  "_note": "Week 15 2026 SF @ LAC. ESPN rewrote Eddy Pineiro blocked field goal as a return touchdown without naming the kicker.",
+  "_source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124",
+  "header": {
+    "id": "401873124",
+    "competitions": [
+      {
+        "competitors": [
+          {
+            "id": "24",
+            "homeAway": "home",
+            "team": {
+              "id": "24",
+              "abbreviation": "LAC",
+              "displayName": "Los Angeles Chargers",
+              "name": "Chargers"
+            }
+          },
+          {
+            "id": "25",
+            "homeAway": "away",
+            "team": {
+              "id": "25",
+              "abbreviation": "SF",
+              "displayName": "San Francisco 49ers",
+              "name": "49ers"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "drives": {
+    "previous": [
+      {
+        "plays": [
+          {
+            "id": "401873124331",
+            "type": {
+              "id": "67",
+              "text": "Passing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "(Shotgun) B.Purdy pass short right to C.McCaffrey for 50 yards, TOUCHDOWN. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 7,
+            "homeScore": 0,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "10:36"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "offense"
+              },
+              {
+                "id": "24",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 50,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          },
+          {
+            "id": "401873124649",
+            "type": {
+              "id": "67",
+              "text": "Passing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "J.Herbert pass short right to C.Kolar for 1 yard, TOUCHDOWN [K.White]. C.Dicker extra point is GOOD, Center-J.Harris, Holder-J.Scott.",
+            "awayScore": 7,
+            "homeScore": 7,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "5:09"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "24",
+                "type": "offense"
+              },
+              {
+                "id": "25",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 1,
+            "start": {
+              "team": {
+                "id": "24"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "24"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          },
+          {
+            "id": "401873124864",
+            "type": {
+              "id": "68",
+              "text": "Rushing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "K.Black up the middle for 8 yards, TOUCHDOWN. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 14,
+            "homeScore": 7,
+            "period": {
+              "number": 1
+            },
+            "clock": {
+              "displayValue": "1:40"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "offense"
+              },
+              {
+                "id": "24",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 8,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          },
+          {
+            "id": "4018731241249",
+            "type": {
+              "id": "67",
+              "text": "Passing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "(Shotgun) B.Purdy pass short right to G.Kittle for 6 yards, TOUCHDOWN. Penalty on LAC-M.Wax, Defensive Holding, declined. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 21,
+            "homeScore": 7,
+            "period": {
+              "number": 2
+            },
+            "clock": {
+              "displayValue": "9:57"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "offense"
+              },
+              {
+                "id": "24",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 6,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          },
+          {
+            "id": "4018731242262",
+            "type": {
+              "id": "60",
+              "text": "Field Goal Missed",
+              "abbreviation": "FGM"
+            },
+            "text": "C.Dicker 61 yard field goal is No Good, Short, Center-J.Harris, Holder-J.Scott.",
+            "awayScore": 21,
+            "homeScore": 7,
+            "period": {
+              "number": 2
+            },
+            "clock": {
+              "displayValue": "0:03"
+            },
+            "scoringPlay": false,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "defense"
+              },
+              {
+                "id": "24",
+                "type": "offense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 61,
+            "start": {
+              "team": {
+                "id": "24"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            }
+          },
+          {
+            "id": "4018731242468",
+            "type": {
+              "id": "67",
+              "text": "Passing Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "B.Purdy pass short middle to K.Juszczyk for 6 yards, TOUCHDOWN. E.Pineiro extra point is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 28,
+            "homeScore": 7,
+            "period": {
+              "number": 3
+            },
+            "clock": {
+              "displayValue": "11:33"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "offense"
+              },
+              {
+                "id": "24",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 6,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 61,
+              "text": "Extra Point Good",
+              "abbreviation": "Extra Point Good",
+              "value": 1
+            }
+          },
+          {
+            "id": "4018731243399",
+            "type": {
+              "id": "60",
+              "text": "Field Goal Missed",
+              "abbreviation": "FGM"
+            },
+            "text": "E.Pineiro 52 yard field goal is No Good, Hit Right Upright, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 28,
+            "homeScore": 7,
+            "period": {
+              "number": 4
+            },
+            "clock": {
+              "displayValue": "14:19"
+            },
+            "scoringPlay": false,
+            "teamParticipants": [
+              {
+                "id": "24",
+                "type": "defense"
+              },
+              {
+                "id": "25",
+                "type": "offense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 52,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "24"
+              }
+            }
+          },
+          {
+            "id": "4018731243907",
+            "type": {
+              "id": "59",
+              "text": "Field Goal Good",
+              "abbreviation": "FG"
+            },
+            "text": "E.Pineiro 25 yard field goal is GOOD, Center-J.Weeks, Holder-C.Waitman.",
+            "awayScore": 31,
+            "homeScore": 7,
+            "period": {
+              "number": 4
+            },
+            "clock": {
+              "displayValue": "4:53"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "25",
+                "type": "offense"
+              },
+              {
+                "id": "24",
+                "type": "defense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 25,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "25"
+              }
+            }
+          },
+          {
+            "id": "4018731244436",
+            "type": {
+              "id": "38",
+              "text": "Blocked Field Goal Touchdown",
+              "abbreviation": "TD"
+            },
+            "text": "Donte Jackson 54 Yd Return of Blocked Field Goal (Two-Point Pass Conversion Failed)",
+            "awayScore": 31,
+            "homeScore": 21,
+            "period": {
+              "number": 4
+            },
+            "clock": {
+              "displayValue": "1:18"
+            },
+            "scoringPlay": true,
+            "teamParticipants": [
+              {
+                "id": "24",
+                "type": "defense"
+              },
+              {
+                "id": "25",
+                "type": "offense"
+              }
+            ],
+            "isPenalty": false,
+            "statYardage": 54,
+            "start": {
+              "team": {
+                "id": "25"
+              }
+            },
+            "end": {
+              "team": {
+                "id": "24"
+              }
+            },
+            "pointAfterAttempt": {
+              "id": 15,
+              "text": "Two Point Pass",
+              "abbreviation": "Two Point Pass",
+              "value": 0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scoringPlays": [
+    {
+      "id": "4018731244436",
+      "type": {
+        "id": "38",
+        "text": "Blocked Field Goal Touchdown",
+        "abbreviation": "TD"
+      },
+      "text": "Donte Jackson 54 Yd Return of Blocked Field Goal (Two-Point Pass Conversion Failed)",
+      "awayScore": 31,
+      "homeScore": 21,
+      "period": {
+        "number": 4
+      },
+      "clock": {
+        "value": 78.0,
+        "displayValue": "1:18"
+      },
+      "team": {
+        "id": "24",
+        "abbreviation": "LAC"
+      }
+    }
+  ],
+  "boxscore": {
+    "players": [
+      {
+        "team": {
+          "id": "25",
+          "abbreviation": "SF"
+        },
+        "statistics": [
+          {
+            "name": "kicking",
+            "athletes": [
+              {
+                "athlete": {
+                  "id": "4034949",
+                  "displayName": "Eddy Pineiro",
+                  "firstName": "Eddy",
+                  "lastName": "Pineiro"
+                },
+                "stats": [
+                  "1/3",
+                  "33.3",
+                  "25",
+                  "4/4",
+                  "7"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "team": {
+          "id": "24",
+          "abbreviation": "LAC"
+        },
+        "statistics": [
+          {
+            "name": "kicking",
+            "athletes": [
+              {
+                "athlete": {
+                  "id": "4362081",
+                  "displayName": "Cameron Dicker",
+                  "firstName": "Cameron",
+                  "lastName": "Dicker"
+                },
+                "stats": [
+                  "0/1",
+                  "0.0",
+                  "0",
+                  "1/1",
+                  "1"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
