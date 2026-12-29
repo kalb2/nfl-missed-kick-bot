@@ -3498,6 +3498,28 @@
         "matchup": "SF @ KC",
         "playText": "J.Tucker 33 yard field goal is No Good, Wide Right, Center-J.Winchester, Holder-M.Araiza."
       }
+    },
+    "401873155:401873155514": {
+      "playId": "401873155514",
+      "eventId": "401873155",
+      "status": "posting",
+      "at": "2026-12-29T01:36:18.491Z",
+      "snapshot": {
+        "playId": "401873155514",
+        "eventId": "401873155",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Jake Bates",
+        "teamAbbr": "DET",
+        "quarter": "Q1",
+        "clock": "6:31",
+        "awayAbbr": "NYG",
+        "homeAbbr": "DET",
+        "awayScore": 0,
+        "homeScore": 0,
+        "matchup": "NYG @ DET",
+        "playText": "J.Bates 48 yard field goal is No Good, Wide Right, Center-H.Hatten, Holder-J.Fox."
+      }
     }
   },
   "pending": {},
@@ -3521,5 +3543,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-28T00:08:13.480Z"
+  "updatedAt": "2026-12-29T01:36:18.491Z"
 }
