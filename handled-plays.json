@@ -3544,6 +3544,28 @@
         "matchup": "NYG @ DET",
         "playText": "B.Sauls 49 yard field goal is No Good, Hit Right Upright, Center-B.Mann, Holder-J.Stout."
       }
+    },
+    "401873156:4018731563466": {
+      "playId": "4018731563466",
+      "eventId": "401873156",
+      "status": "posting",
+      "at": "2027-01-01T03:53:53.210Z",
+      "snapshot": {
+        "playId": "4018731563466",
+        "eventId": "401873156",
+        "kickType": "FG",
+        "result": "Wide Right",
+        "kicker": "Evan McPherson",
+        "teamAbbr": "CIN",
+        "quarter": "Q4",
+        "clock": "9:18",
+        "awayAbbr": "BAL",
+        "homeAbbr": "CIN",
+        "awayScore": 27,
+        "homeScore": 23,
+        "matchup": "BAL @ CIN",
+        "playText": " E.McPherson 50 yard field goal is No Good, Wide Right, Center-W.Wagner, Holder-R.Rehkow."
+      }
     }
   },
   "pending": {},
@@ -3567,5 +3589,5 @@
       "issue": 23
     }
   },
-  "updatedAt": "2026-12-29T01:42:22.031Z"
+  "updatedAt": "2027-01-01T03:53:53.210Z"
 }
